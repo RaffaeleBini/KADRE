@@ -18,6 +18,14 @@ export function readmeFile(ctx: GenContext, modules: GeneratorModule[] = []): Ge
   const cloudflareNoteEs = cloudflareServer
     ? `\n>\n> Si en el menú no ves **Workers & Pages**, búscalo con el buscador del panel (está a nivel de cuenta, no dentro de un dominio).\n>\n> Las claves secretas van en el Worker, en **Settings → Variables and Secrets** (tipo *Secret*), o con \`npx wrangler secret put NOMBRE\`. Se aplican al momento, sin volver a desplegar, y se mantienen en los despliegues siguientes desde \`git push\`.\n>\n> En el primer despliegue Cloudflare crea solo un espacio KV \`${repoSlug}-session\`: lo pide el adapter de Astro para las sesiones (el sitio no lo usa; entra en el plan gratuito). El sitio quedará en \`https://${repoSlug}.<tu-subdominio>.workers.dev\`.`
     : '';
+  // Render (verificado en la Fase 7.4): la cadena External exige SSL y el esquema/admin se crean desde el equipo
+  const nodeDb = github.deployPlatform === 'node-server' && stack.includesDatabase;
+  const nodeNoteIt = nodeDb
+    ? `\n\n> **Database su Render (verificato):** nel servizio web usa la stringa **Internal** del database come \`DATABASE_URL\`${ctx.auth ? ' e aggiungi anche \`SESSION_SECRET\` (lo stesso valore del tuo \`.env\`, senza non funziona \`/admin\`)' : ''}. Per creare le tabelle${ctx.auth ? ' e l’amministratore' : ''} dal tuo computer metti nel \`.env\` la stringa **External** e **aggiungi \`?sslmode=require\`** in fondo (Render rifiuta le connessioni senza SSL: «SSL/TLS required»), poi esegui \`npm run db:init\`${ctx.auth ? ' e \`npm run admin:create -- tua@email.com\`' : ''}. Dopo ogni \`git push\` il servizio si ripubblica da solo.`
+    : '';
+  const nodeNoteEs = nodeDb
+    ? `\n\n> **Base de datos en Render (verificado):** en el servicio web usa la cadena **Internal** de la base de datos como \`DATABASE_URL\`${ctx.auth ? ' y añade también \`SESSION_SECRET\` (el mismo valor de tu \`.env\`; sin él \`/admin\` no funciona)' : ''}. Para crear las tablas${ctx.auth ? ' y el administrador' : ''} desde tu equipo pon en el \`.env\` la cadena **External** y **añade \`?sslmode=require\`** al final (Render rechaza las conexiones sin SSL: «SSL/TLS required»), y ejecuta \`npm run db:init\`${ctx.auth ? ' y \`npm run admin:create -- tu@email.com\`' : ''}. Tras cada \`git push\` el servicio se vuelve a publicar solo.`
+    : '';
   const hostNoteIt = hostName
     ? `\n\n> Se il repository non compare nell’elenco di **Import Git Repository**, l’app di ${hostName} ha l’accesso limitato ai repository scelti: su GitHub apri **Settings → Applications → ${hostName} → Configure** e aggiungilo in **Repository access**.${github.deployPlatform === 'vercel' ? '\n>\n> Su Vercel le variabili d’ambiente si applicano **solo ai nuovi deploy**: dopo averne aggiunta o cambiata una, rifai il deploy (Deployments → ⋯ → Redeploy).' : ''}${github.deployPlatform === 'netlify' ? '\n>\n> Su Netlify le variabili d’ambiente si applicano **solo ai nuovi deploy**: dopo averne aggiunta o cambiata una, rifai il deploy (Deploys → Trigger deploy).\n>\n> Se aprendo il sito ti chiede di accedere a Netlify, il sito è protetto: in **Project configuration → Access & security** (o nelle impostazioni del team) imposta l’accesso dei visitatori come pubblico.\n>\n> Con il piano gratuito e un repository privato, Netlify può bloccare i deploy che partono da `git push` con «Build blocked: Unrecognized Git contributor». Apri il deploy bloccato (Deploys) e associa il contributore al tuo utente del team: dal deploy successivo la build parte da sola.' : ''}${cloudflareNoteIt}`
     : '';
@@ -85,7 +93,7 @@ ${
     ? `1. Accedi al tuo account **${github.deployPlatform.toUpperCase()}** e scegli **Import Git Repository**.\n2. Seleziona \`${ghUser}/${repoSlug}\`: Astro viene riconosciuto in automatico (build \`npm run build\`), e l’adapter pubblica la pagina e l’endpoint \`/api/contact\`.`
     : `1. Accedi al tuo account **${github.deployPlatform.toUpperCase()}** e scegli **Import Git Repository**.\n2. Seleziona \`${ghUser}/${repoSlug}\`.\n3. Comando di build: \`npm run build\` · Cartella di output: \`dist\`.`
 }
-${hostNoteIt}
+${hostNoteIt}${nodeNoteIt}
 ${moduleSections}`
         : `# ${content.brandName}
 
@@ -141,7 +149,7 @@ ${
     ? `1. Accede a tu cuenta de **${github.deployPlatform.toUpperCase()}** y elige **Import Git Repository**.\n2. Selecciona \`${ghUser}/${repoSlug}\`: Astro se detecta automáticamente (compilación \`npm run build\`) y el adaptador publica la página y el endpoint \`/api/contact\`.`
     : `1. Accede a tu cuenta de **${github.deployPlatform.toUpperCase()}** y elige **Import Git Repository**.\n2. Selecciona \`${ghUser}/${repoSlug}\`.\n3. Comando de compilación: \`npm run build\` · Directorio de salida: \`dist\`.`
 }
-${hostNoteEs}
+${hostNoteEs}${nodeNoteEs}
 ${moduleSections}`,
   };
 }

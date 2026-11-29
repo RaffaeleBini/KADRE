@@ -47,6 +47,8 @@ chmod +x exportar-github.sh
 4. Añade la variable `DATABASE_URL` con la cadena de conexión PostgreSQL (p. ej. Neon) y ejecuta `npm run db:init` (ver la sección Base de datos PostgreSQL).
 
 
+> **Base de datos en Render (verificado):** en el servicio web usa la cadena **Internal** de la base de datos como `DATABASE_URL`. Para crear las tablas desde tu equipo pon en el `.env` la cadena **External** y **añade `?sslmode=require`** al final (Render rechaza las conexiones sin SSL: «SSL/TLS required»), y ejecuta `npm run db:init`. Tras cada `git push` el servicio se vuelve a publicar solo.
+
 ## Base de datos PostgreSQL
 
 El servidor guarda los mensajes del formulario de contacto en `contact_submissions` y expone `GET /api/catalog`, un endpoint de ejemplo que lee `catalog_items`. El sitio aún no usa `/api/catalog`: muestra el catálogo de `src/data/siteContent.json`; el endpoint sirve de modelo para tus consultas. Mientras `DATABASE_URL` no esté definida las dos rutas responden **503** y el formulario muestra un error: no finge haber guardado.

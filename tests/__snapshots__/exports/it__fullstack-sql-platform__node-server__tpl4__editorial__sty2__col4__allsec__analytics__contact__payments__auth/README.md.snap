@@ -47,6 +47,8 @@ chmod +x esporta-github.sh
 4. Aggiungi la variabile `DATABASE_URL` con la stringa di connessione PostgreSQL (es. Neon) ed esegui `npm run db:init` (vedi la sezione Database PostgreSQL).
 
 
+> **Database su Render (verificato):** nel servizio web usa la stringa **Internal** del database come `DATABASE_URL` e aggiungi anche `SESSION_SECRET` (lo stesso valore del tuo `.env`, senza non funziona `/admin`). Per creare le tabelle e l’amministratore dal tuo computer metti nel `.env` la stringa **External** e **aggiungi `?sslmode=require`** in fondo (Render rifiuta le connessioni senza SSL: «SSL/TLS required»), poi esegui `npm run db:init` e `npm run admin:create -- tua@email.com`. Dopo ogni `git push` il servizio si ripubblica da solo.
+
 ## Database PostgreSQL
 
 Il server salva i messaggi del modulo di contatto in `contact_submissions` ed espone `GET /api/catalog`, un endpoint d’esempio che legge `catalog_items`. Il sito non usa ancora `/api/catalog`: mostra il catalogo di `src/data/siteContent.json`; l’endpoint serve da modello per le tue query. Finché `DATABASE_URL` non è impostata le due rotte rispondono **503** e il modulo mostra un errore: non finge di aver salvato.
