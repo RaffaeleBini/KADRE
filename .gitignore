@@ -15,3 +15,6 @@ PIANO-generatore-deterministico.md
 
 # Cache della verifica dei siti esportati
 .cache/
+
+# Chiavi private (es. GitHub App): mai nel repository
+*.pem

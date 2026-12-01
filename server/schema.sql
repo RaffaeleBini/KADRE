@@ -1,0 +1,43 @@
+-- Esquema de la base de datos de KADRE (usuarios, invitaciones, sesiones, conexión con GitHub).
+-- Idempotente: se puede ejecutar varias veces (`npm run db:migrate`).
+
+-- Usuarios que han entrado con GitHub. Solo datos públicos de GitHub: sin email.
+CREATE TABLE IF NOT EXISTS users (
+  id             BIGSERIAL PRIMARY KEY,
+  github_id      BIGINT NOT NULL UNIQUE,
+  login          TEXT NOT NULL,
+  name           TEXT,
+  avatar_url     TEXT,
+  created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+  last_login_at  TIMESTAMPTZ
+);
+
+-- Lista de invitaciones: logins de GitHub autorizados a publicar (siempre en minúsculas).
+-- Los administradores (variable ADMIN_GITHUB_LOGINS) no necesitan invitación.
+CREATE TABLE IF NOT EXISTS invites (
+  login       TEXT PRIMARY KEY CHECK (login = lower(login)),
+  note        TEXT,
+  created_by  TEXT,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Sesiones en el servidor: la cookie lleva un valor aleatorio y aquí se guarda solo su hash.
+-- Borrar la fila cierra la sesión al momento (por ejemplo, al quitar una invitación).
+CREATE TABLE IF NOT EXISTS sessions (
+  id_hash     TEXT PRIMARY KEY,
+  user_id     BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  expires_at  TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessions_user_id_idx ON sessions(user_id);
+
+-- Tokens de la GitHub App de cada usuario, cifrados (AES-256-GCM, clave en TOKEN_ENCRYPTION_KEY).
+-- Nunca llegan al navegador.
+CREATE TABLE IF NOT EXISTS github_tokens (
+  user_id             BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  access_token_enc    TEXT NOT NULL,
+  access_expires_at   TIMESTAMPTZ,
+  refresh_token_enc   TEXT,
+  refresh_expires_at  TIMESTAMPTZ,
+  updated_at          TIMESTAMPTZ NOT NULL DEFAULT now()
+);

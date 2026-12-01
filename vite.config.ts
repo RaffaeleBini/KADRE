@@ -2,14 +2,19 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, loadEnv} from 'vite';
+import {devApi} from './server/devApi.ts';
 
-export default defineConfig(() => {
+export default defineConfig(({mode}) => {
+  // Solo en `npm run dev`: las funciones de api/ leen DATABASE_URL y demás de .env.local,
+  // como en Vercel leen las variables del proyecto. No se exponen al navegador (sin prefijo VITE_).
+  for (const [k, v] of Object.entries(loadEnv(mode, import.meta.dirname, ''))) process.env[k] ??= v;
   return {
     base: './',
     plugins: [
       react(),
       tailwindcss(),
+      devApi(import.meta.dirname),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
