@@ -20,6 +20,8 @@ import {
 import { slugify } from './generator';
 import { defaultPlatform, normalizeAnswers, platformAvailability } from './generator/matrix';
 import { Locale, TRANSLATIONS } from './i18n/translations';
+import { useAuth } from './auth/useAuth';
+import { LoginNotice } from './components/LoginNotice';
 import {
   ColorPatternPreset,
   DiscoveryAnswers,
@@ -78,6 +80,7 @@ function isLightHex(hex: string): boolean {
 }
 
 export default function App() {
+  const auth = useAuth();
   const [locale, setLocale] = useState<Locale>(() => {
     try {
       const saved = localStorage.getItem(LOCALE_STORAGE_KEY);
@@ -392,7 +395,10 @@ export default function App() {
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         onNavigateStep={navigateTo}
         onResetProject={handleResetProject}
+        auth={auth}
       />
+
+      <LoginNotice locale={locale} />
 
       <main className="flex-1">
         {currentStep === 'welcome' ? (

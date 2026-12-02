@@ -1,6 +1,8 @@
 import { Moon, Sun, ArrowRight, RotateCcw, Globe } from 'lucide-react';
 import { Locale, TRANSLATIONS } from '../i18n/translations';
 import { StepId } from '../types/builder';
+import { AuthState } from '../auth/useAuth';
+import { AccountMenu } from './AccountMenu';
 
 interface TopBarProps {
   locale: Locale;
@@ -11,6 +13,7 @@ interface TopBarProps {
   onToggleTheme: () => void;
   onNavigateStep: (step: StepId) => void;
   onResetProject: () => void;
+  auth: AuthState;
 }
 
 export function TopBar({
@@ -22,6 +25,7 @@ export function TopBar({
   onToggleTheme,
   onNavigateStep,
   onResetProject,
+  auth,
 }: TopBarProps) {
   const t = TRANSLATIONS[locale].topBar;
   const isWelcome = currentStep === 'welcome';
@@ -36,11 +40,12 @@ export function TopBar({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#D0D5DF] bg-[#F3F4F6]/95 backdrop-blur-md dark:border-[#262B36] dark:bg-[#0A0B0D]/95">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-6 py-3.5">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3.5 sm:gap-6 sm:px-6">
         {/* Zone 1: Brand Lockup */}
         <button
           type="button"
           onClick={() => onNavigateStep('welcome')}
+          aria-label="KADRE"
           className="inline-flex items-center gap-2.5 text-lg font-bold tracking-[0.14em] text-[#111318] transition-colors hover:text-[#9A7400] dark:text-[#F4F6F9] dark:hover:text-[#F5C400] whitespace-nowrap shrink-0 cursor-pointer"
           style={{ fontFamily: 'var(--font-display)' }}
         >
@@ -49,7 +54,7 @@ export function TopBar({
             alt="Logo Raffaele Bini"
             className="h-8 w-8 rounded-[4px] object-contain shrink-0"
           />
-          <span>KADRE</span>
+          <span className="hidden sm:inline">KADRE</span>
         </button>
 
         {/* Zone 2: Clean single-line navigation links */}
@@ -113,7 +118,7 @@ export function TopBar({
         )}
 
         {/* Zone 3: Language Switch + Theme Switch + Primary Action */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0 sm:gap-2.5">
           {/* ES / IT Language Selector right next to Theme Toggle */}
           <div
             role="group"
@@ -166,13 +171,16 @@ export function TopBar({
             )}
           </button>
 
+          <AccountMenu locale={locale} auth={auth} />
+
           {isWelcome ? (
             <button
               type="button"
               onClick={() => onNavigateStep('discovery')}
-              className="inline-flex h-10 items-center gap-2 bg-[#F5C400] px-4 text-xs font-semibold text-[#0A0B0D] transition-colors hover:bg-[#FFD000] whitespace-nowrap shrink-0 cursor-pointer"
+              aria-label={t.createWeb}
+              className="inline-flex h-10 items-center gap-2 bg-[#F5C400] px-3 sm:px-4 text-xs font-semibold text-[#0A0B0D] transition-colors hover:bg-[#FFD000] whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>{t.createWeb}</span>
+              <span className="hidden sm:inline">{t.createWeb}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           ) : (

@@ -1,0 +1,73 @@
+/**
+ * Estado de la sesión de KADRE en el navegador. Pregunta a /api/auth/me al cargar.
+ * Si el backend no responde (o no está configurado), el inicio de sesión simplemente
+ * no se ofrece: el configurador y el ZIP siguen funcionando igual.
+ */
+import { useCallback, useEffect, useState } from 'react';
+
+export interface AuthUser {
+  id: number;
+  login: string;
+  name: string | null;
+  avatarUrl: string | null;
+  isAdmin: boolean;
+}
+
+export interface AuthState {
+  status: 'loading' | 'ready';
+  user: AuthUser | null;
+  loginAvailable: boolean;
+  logout: () => Promise<void>;
+}
+
+export const LOGIN_URL = '/api/auth/github';
+
+export function useAuth(): AuthState {
+  const [state, setState] = useState<{ status: 'loading' | 'ready'; user: AuthUser | null; loginAvailable: boolean }>({
+    status: 'loading',
+    user: null,
+    loginAvailable: false,
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/auth/me', { headers: { Accept: 'application/json' } })
+      .then((r) => (r.headers.get('content-type')?.includes('application/json') ? r.json() : null))
+      .then((body) => {
+        if (cancelled) return;
+        setState({ status: 'ready', user: body?.user ?? null, loginAvailable: Boolean(body?.loginAvailable) });
+      })
+      .catch(() => !cancelled && setState({ status: 'ready', user: null, loginAvailable: false }));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const logout = useCallback(async () => {
+    await fetch('/api/auth/logout', { method: 'POST' }).catch(() => undefined);
+    setState((s) => ({ ...s, user: null }));
+  }, []);
+
+  return { ...state, logout };
+}
+
+/** Lee y quita de la URL el resultado del inicio de sesión (`?login=ok|not-invited|…`). */
+export type LoginResult = 'ok' | 'notInvited' | 'cancelled' | 'error' | 'unavailable';
+
+export function takeLoginResult(): { result: LoginResult; login: string | null } | null {
+  const url = new URL(window.location.href);
+  const raw = url.searchParams.get('login');
+  if (!raw) return null;
+  const map: Record<string, LoginResult> = {
+    ok: 'ok',
+    'not-invited': 'notInvited',
+    cancelled: 'cancelled',
+    error: 'error',
+    unavailable: 'unavailable',
+  };
+  const login = url.searchParams.get('as');
+  url.searchParams.delete('login');
+  url.searchParams.delete('as');
+  window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+  return map[raw] ? { result: map[raw], login } : null;
+}

@@ -83,3 +83,49 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Menú de la cuenta (popover): debajo del botón, alineado a su borde derecho. */
+.kadre-account-menu {
+  inset: auto;
+  margin-top: 0.5rem;
+  position-area: block-end span-inline-start;
+  position-try-fallbacks: flip-block, flip-inline;
+}
+/* Sin anchor positioning: el botón está siempre arriba a la derecha de la barra. */
+@supports not (position-area: block-end) {
+  .kadre-account-menu {
+    position: fixed;
+    top: 3.75rem;
+    right: 1.5rem;
+  }
+}
+.kadre-menu-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+.kadre-menu-item:hover,
+.kadre-menu-item:focus {
+  background: rgba(245, 196, 0, 0.14);
+}
+.kadre-menu-item:focus-visible {
+  box-shadow: inset 0 0 0 2px #9a7400;
+}
+.dark .kadre-menu-item:focus-visible {
+  box-shadow: inset 0 0 0 2px #f5c400;
+}
+
+/* Panel modal de invitaciones: el fondo de la página no se desplaza mientras está abierto. */
+dialog.kadre-dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog.kadre-dialog::backdrop {
+  background: rgba(10, 11, 13, 0.6);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

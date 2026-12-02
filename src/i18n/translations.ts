@@ -22,6 +22,42 @@ export interface AppTranslations {
     resetTitle: string;
     languageLabel: string;
   };
+  account: {
+    login: string;
+    loginShort: string;
+    menuLabel: string;
+    signedInAs: string;
+    admin: string;
+    invites: string;
+    logout: string;
+    notice: {
+      ok: string;
+      notInvited: string;
+      cancelled: string;
+      error: string;
+      unavailable: string;
+      dismiss: string;
+    };
+    invitesDialog: {
+      title: string;
+      intro: string;
+      loginLabel: string;
+      loginPlaceholder: string;
+      noteLabel: string;
+      notePlaceholder: string;
+      add: string;
+      remove: string;
+      removeLabel: string;
+      empty: string;
+      loggedIn: string;
+      notYet: string;
+      close: string;
+      invalidLogin: string;
+      genericError: string;
+      added: string;
+      removed: string;
+    };
+  };
   welcome: {
     kicker: string;
     headline: string;
@@ -281,6 +317,44 @@ export const TRANSLATIONS: Record<Locale, AppTranslations> = {
       reset: 'Reiniciar',
       resetTitle: 'Reiniciar configuración del proyecto',
       languageLabel: 'Seleccionar idioma',
+    },
+    account: {
+      login: 'Entrar con GitHub',
+      loginShort: 'Entrar',
+      menuLabel: 'Menú de la cuenta',
+      signedInAs: 'Sesión iniciada como',
+      admin: 'Administrador',
+      invites: 'Invitaciones',
+      logout: 'Cerrar sesión',
+      notice: {
+        ok: 'Sesión iniciada con GitHub.',
+        notInvited:
+          'La cuenta de GitHub «{login}» no está en la lista de invitaciones. Pide al profesor que te añada; mientras tanto puedes usar KADRE y descargar el ZIP sin iniciar sesión.',
+        cancelled: 'Has cancelado el inicio de sesión en GitHub.',
+        error: 'No se ha podido iniciar sesión. Vuelve a intentarlo dentro de un momento.',
+        unavailable: 'El inicio de sesión todavía no está disponible.',
+        dismiss: 'Cerrar aviso',
+      },
+      invitesDialog: {
+        title: 'Invitaciones',
+        intro:
+          'Solo las cuentas de GitHub de esta lista pueden iniciar sesión y publicar en GitHub. Sin sesión, KADRE sigue funcionando para todos.',
+        loginLabel: 'Usuario de GitHub',
+        loginPlaceholder: 'p. ej. ana-rossi',
+        noteLabel: 'Nota (opcional)',
+        notePlaceholder: 'p. ej. Curso de diciembre',
+        add: 'Invitar',
+        remove: 'Quitar',
+        removeLabel: 'Quitar la invitación de {login}',
+        empty: 'Todavía no hay invitaciones.',
+        loggedIn: 'Ya ha entrado',
+        notYet: 'Aún no ha entrado',
+        close: 'Cerrar',
+        invalidLogin: 'Ese no es un usuario de GitHub válido.',
+        genericError: 'Algo ha fallado. Vuelve a intentarlo.',
+        added: '«{login}» invitado.',
+        removed: 'Invitación de «{login}» quitada; sesiones cerradas: {n}.',
+      },
     },
     welcome: {
       kicker: 'Sistema guiado de arquitectura y generación web',
@@ -601,6 +675,44 @@ export const TRANSLATIONS: Record<Locale, AppTranslations> = {
       reset: 'Reimposta',
       resetTitle: 'Reimposta la configurazione del progetto',
       languageLabel: 'Seleziona lingua',
+    },
+    account: {
+      login: 'Accedi con GitHub',
+      loginShort: 'Accedi',
+      menuLabel: 'Menu dell’account',
+      signedInAs: 'Accesso come',
+      admin: 'Amministratore',
+      invites: 'Inviti',
+      logout: 'Esci',
+      notice: {
+        ok: 'Accesso con GitHub effettuato.',
+        notInvited:
+          'L’account GitHub «{login}» non è nella lista degli inviti. Chiedi al docente di aggiungerti; nel frattempo puoi usare KADRE e scaricare lo ZIP senza accedere.',
+        cancelled: 'Hai annullato l’accesso a GitHub.',
+        error: 'Non è stato possibile accedere. Riprova tra un momento.',
+        unavailable: 'L’accesso non è ancora disponibile.',
+        dismiss: 'Chiudi avviso',
+      },
+      invitesDialog: {
+        title: 'Inviti',
+        intro:
+          'Solo gli account GitHub di questa lista possono accedere e pubblicare su GitHub. Senza accesso, KADRE continua a funzionare per tutti.',
+        loginLabel: 'Utente GitHub',
+        loginPlaceholder: 'es. ana-rossi',
+        noteLabel: 'Nota (facoltativa)',
+        notePlaceholder: 'es. Corso di dicembre',
+        add: 'Invita',
+        remove: 'Rimuovi',
+        removeLabel: 'Rimuovi l’invito di {login}',
+        empty: 'Ancora nessun invito.',
+        loggedIn: 'Ha già effettuato l’accesso',
+        notYet: 'Non ha ancora effettuato l’accesso',
+        close: 'Chiudi',
+        invalidLogin: 'Non è un utente GitHub valido.',
+        genericError: 'Qualcosa non ha funzionato. Riprova.',
+        added: '«{login}» invitato.',
+        removed: 'Invito di «{login}» rimosso; sessioni chiuse: {n}.',
+      },
     },
     welcome: {
       kicker: 'Sistema guidato di architettura e generazione web',

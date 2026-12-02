@@ -2,42 +2,20 @@
  * Backend de KADRE (Fase 8.1): esquema y /api/health contra un PostgreSQL real
  * (embedded-postgres, sin Docker), como la verificación de los sitios exportados.
  */
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import health from '../api/health';
 import { closePool, getPool } from '../server/db';
 import { migrate } from '../server/migrate';
+import { startTestDatabase } from './helpers/pg';
 
-type Embedded = { start(): Promise<void>; stop(): Promise<void>; initialise(): Promise<void>; createDatabase(n: string): Promise<void> };
-
-let pgServer: Embedded;
-let dataDir: string;
 const PORT = 54331;
+let db: Awaited<ReturnType<typeof startTestDatabase>>;
 
 beforeAll(async () => {
-  const { default: EmbeddedPostgres } = await import('embedded-postgres');
-  dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kadre-backend-'));
-  pgServer = new EmbeddedPostgres({
-    databaseDir: dataDir,
-    user: 'kadre',
-    password: 'kadre',
-    port: PORT,
-    persistent: false,
-    onLog: () => {},
-    onError: () => {},
-  }) as Embedded;
-  await pgServer.initialise();
-  await pgServer.start();
-  await pgServer.createDatabase('kadre_backend');
+  db = await startTestDatabase(PORT);
+  await getPool().query('DROP TABLE github_tokens, sessions, invites, users'); // el test de esquema parte de cero
 }, 60_000);
-
-afterAll(async () => {
-  await closePool();
-  await pgServer?.stop();
-  fs.rmSync(dataDir, { recursive: true, force: true });
-});
+afterAll(() => db.stop());
 
 const get = (method = 'GET') => health.fetch(new Request('http://localhost/api/health', { method }));
 
@@ -52,7 +30,7 @@ describe('/api/health', () => {
   });
 
   it('con la base de datos responde 200 ok', async () => {
-    process.env.DATABASE_URL = `postgresql://kadre:kadre@127.0.0.1:${PORT}/kadre_backend`;
+    process.env.DATABASE_URL = `postgresql://kadre:kadre@127.0.0.1:${PORT}/kadre_test`;
     const res = await get();
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true, database: 'ok' });
@@ -63,7 +41,7 @@ describe('/api/health', () => {
     const res = await get();
     expect(res.status).toBe(503);
     expect(await res.json()).toEqual({ ok: false, database: 'error' });
-    process.env.DATABASE_URL = `postgresql://kadre:kadre@127.0.0.1:${PORT}/kadre_backend`;
+    process.env.DATABASE_URL = `postgresql://kadre:kadre@127.0.0.1:${PORT}/kadre_test`;
   });
 
   it('otros métodos: 405', async () => {
@@ -73,7 +51,7 @@ describe('/api/health', () => {
 
 describe('esquema', () => {
   it('se aplica dos veces sin errores y crea las 4 tablas', async () => {
-    process.env.DATABASE_URL = `postgresql://kadre:kadre@127.0.0.1:${PORT}/kadre_backend`;
+    process.env.DATABASE_URL = `postgresql://kadre:kadre@127.0.0.1:${PORT}/kadre_test`;
     await migrate();
     await migrate();
     const { rows } = await getPool().query(
