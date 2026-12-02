@@ -22,6 +22,7 @@ import { defaultPlatform, normalizeAnswers, platformAvailability } from './gener
 import { Locale, TRANSLATIONS } from './i18n/translations';
 import { useAuth } from './auth/useAuth';
 import { LoginNotice } from './components/LoginNotice';
+import { ConnectionsPage } from './components/ConnectionsPage';
 import {
   ColorPatternPreset,
   DiscoveryAnswers,
@@ -81,6 +82,9 @@ function isLightHex(hex: string): boolean {
 
 export default function App() {
   const auth = useAuth();
+  // «Conexiones» es una vista aparte: no es un paso del diseñador ni cambia la bozza
+  const [showConnections, setShowConnections] = useState(false);
+  const connectionsVisible = showConnections && Boolean(auth.user);
   const [locale, setLocale] = useState<Locale>(() => {
     try {
       const saved = localStorage.getItem(LOCALE_STORAGE_KEY);
@@ -275,6 +279,7 @@ export default function App() {
   }
 
   function navigateTo(step: StepId) {
+    setShowConnections(false);
     setCurrentStep(step);
     setMaxVisitedIndex((prev) => Math.max(prev, STEP_INDEX[step]));
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -396,12 +401,27 @@ export default function App() {
         onNavigateStep={navigateTo}
         onResetProject={handleResetProject}
         auth={auth}
+        onOpenConnections={() => {
+          setShowConnections(true);
+          window.scrollTo({ top: 0 });
+        }}
       />
 
       <LoginNotice locale={locale} />
 
       <main className="flex-1">
-        {currentStep === 'welcome' ? (
+        {connectionsVisible ? (
+          <ConnectionsPage
+            locale={locale}
+            onBack={() => setShowConnections(false)}
+            onDisconnected={() => {
+              setShowConnections(false);
+              auth.forget();
+            }}
+          />
+        ) : null}
+
+        {!connectionsVisible && currentStep === 'welcome' ? (
           <WelcomeView
             locale={locale}
             hasSavedDraft={Boolean(initialDraft)}
@@ -411,7 +431,7 @@ export default function App() {
           />
         ) : null}
 
-        {currentStep === 'discovery' ? (
+        {!connectionsVisible && currentStep === 'discovery' ? (
           <DiscoveryStep
             locale={locale}
             answers={answers}
@@ -423,7 +443,7 @@ export default function App() {
           />
         ) : null}
 
-        {currentStep === 'template' ? (
+        {!connectionsVisible && currentStep === 'template' ? (
           <TemplateStep
             locale={locale}
             answers={answers}
@@ -438,7 +458,7 @@ export default function App() {
           />
         ) : null}
 
-        {currentStep === 'style' ? (
+        {!connectionsVisible && currentStep === 'style' ? (
           <StyleStep
             locale={locale}
             template={selectedTemplate}
@@ -457,7 +477,7 @@ export default function App() {
           />
         ) : null}
 
-        {currentStep === 'content' ? (
+        {!connectionsVisible && currentStep === 'content' ? (
           <ContentStep
             locale={locale}
             template={selectedTemplate}
@@ -471,7 +491,7 @@ export default function App() {
           />
         ) : null}
 
-        {currentStep === 'export' ? (
+        {!connectionsVisible && currentStep === 'export' ? (
           <ExportStep
             locale={locale}
             answers={answers}

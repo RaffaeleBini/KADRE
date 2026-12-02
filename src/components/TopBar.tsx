@@ -14,6 +14,7 @@ interface TopBarProps {
   onNavigateStep: (step: StepId) => void;
   onResetProject: () => void;
   auth: AuthState;
+  onOpenConnections: () => void;
 }
 
 export function TopBar({
@@ -26,6 +27,7 @@ export function TopBar({
   onNavigateStep,
   onResetProject,
   auth,
+  onOpenConnections,
 }: TopBarProps) {
   const t = TRANSLATIONS[locale].topBar;
   const isWelcome = currentStep === 'welcome';
@@ -171,7 +173,7 @@ export function TopBar({
             )}
           </button>
 
-          <AccountMenu locale={locale} auth={auth} />
+          <AccountMenu locale={locale} auth={auth} onOpenConnections={onOpenConnections} />
 
           {isWelcome ? (
             <button

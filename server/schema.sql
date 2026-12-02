@@ -41,3 +41,7 @@ CREATE TABLE IF NOT EXISTS github_tokens (
   refresh_expires_at  TIMESTAMPTZ,
   updated_at          TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Fase 8.3: plataforma de despliegue preferida (la elige cada usuario en «Conexiones»).
+ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_platform TEXT
+  CHECK (preferred_platform IN ('github-pages', 'vercel', 'netlify', 'cloudflare', 'node-server'));

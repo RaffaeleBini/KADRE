@@ -18,6 +18,8 @@ export interface AuthState {
   user: AuthUser | null;
   loginAvailable: boolean;
   logout: () => Promise<void>;
+  /** Olvida la sesión en el navegador (el servidor ya la ha cerrado). */
+  forget: () => void;
 }
 
 export const LOGIN_URL = '/api/auth/github';
@@ -48,7 +50,9 @@ export function useAuth(): AuthState {
     setState((s) => ({ ...s, user: null }));
   }, []);
 
-  return { ...state, logout };
+  const forget = useCallback(() => setState((s) => ({ ...s, user: null })), []);
+
+  return { ...state, logout, forget };
 }
 
 /** Lee y quita de la URL el resultado del inicio de sesión (`?login=ok|not-invited|…`). */

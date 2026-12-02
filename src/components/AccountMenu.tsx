@@ -6,7 +6,7 @@
  * Home/End con `focusgroup` nativo o, donde no existe, con el respaldo de abajo.
  */
 import { useEffect, useId, useRef, useState } from 'react';
-import { Github, LogOut, Users } from 'lucide-react';
+import { Github, LogOut, Plug, Users } from 'lucide-react';
 import { Locale, TRANSLATIONS } from '../i18n/translations';
 import { AuthState, LOGIN_URL } from '../auth/useAuth';
 import { InvitesDialog } from './InvitesDialog';
@@ -16,7 +16,15 @@ const hasFocusgroup = typeof HTMLElement !== 'undefined' && 'focusGroup' in HTML
 const buttonBase =
   'inline-flex h-10 items-center gap-2 border border-[#D0D5DF] bg-white px-3 text-xs font-medium text-[#111318] transition-colors hover:border-[#9A7400] dark:border-[#262B36] dark:bg-[#111318] dark:text-[#F4F6F9] dark:hover:border-[#F5C400] whitespace-nowrap shrink-0 cursor-pointer';
 
-export function AccountMenu({ locale, auth }: { locale: Locale; auth: AuthState }) {
+export function AccountMenu({
+  locale,
+  auth,
+  onOpenConnections,
+}: {
+  locale: Locale;
+  auth: AuthState;
+  onOpenConnections: () => void;
+}) {
   const t = TRANSLATIONS[locale].account;
   const menuId = useId();
   const triggerId = useId();
@@ -126,6 +134,18 @@ export function AccountMenu({ locale, auth }: { locale: Locale; auth: AuthState 
             if (item && document.activeElement !== item) item.focus({ preventScroll: true });
           }}
         >
+          <button
+            type="button"
+            role={hasFocusgroup ? undefined : 'menuitem'}
+            className="kadre-menu-item"
+            onClick={() => {
+              closeMenu();
+              onOpenConnections();
+            }}
+          >
+            <Plug className="h-4 w-4" aria-hidden="true" />
+            {t.connections}
+          </button>
           {user.isAdmin ? (
             <button
               type="button"

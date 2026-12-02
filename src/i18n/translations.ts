@@ -57,6 +57,46 @@ export interface AppTranslations {
       added: string;
       removed: string;
     };
+    connections: string;
+  };
+  connections: {
+    title: string;
+    intro: string;
+    back: string;
+    loading: string;
+    loadError: string;
+    retry: string;
+    github: {
+      heading: string;
+      connectedAs: string;
+      expired: string;
+      reconnect: string;
+      noInstallation: string;
+      install: string;
+      installMissingSlug: string;
+      accessAll: string;
+      accessSelected: string;
+      manage: string;
+      newReposNote: string;
+      disconnect: string;
+      disconnectTitle: string;
+      disconnectBody: string;
+      disconnectConfirm: string;
+      cancel: string;
+      disconnectError: string;
+    };
+    platforms: {
+      heading: string;
+      intro: string;
+      preferred: string;
+      saved: string;
+      saveError: string;
+      clear: string;
+      signup: string;
+      pagesNote: string;
+      accessNote: string;
+      accessLink: string;
+    };
   };
   welcome: {
     kicker: string;
@@ -354,6 +394,51 @@ export const TRANSLATIONS: Record<Locale, AppTranslations> = {
         genericError: 'Algo ha fallado. Vuelve a intentarlo.',
         added: '«{login}» invitado.',
         removed: 'Invitación de «{login}» quitada; sesiones cerradas: {n}.',
+      },
+      connections: 'Conexiones',
+    },
+    connections: {
+      title: 'Conexiones',
+      intro:
+        'Desde aquí KADRE se conecta con tu cuenta de GitHub para crear el repositorio de tu web. Las plataformas de despliegue no necesitan claves: las enlazas tú desde su panel cuando publiques.',
+      back: 'Volver a KADRE',
+      loading: 'Cargando conexiones…',
+      loadError: 'No se han podido cargar las conexiones.',
+      retry: 'Reintentar',
+      github: {
+        heading: 'GitHub',
+        connectedAs: 'Conectado como',
+        expired: 'La conexión con GitHub ha caducado o se ha revocado. Vuelve a conectar para que KADRE pueda crear repositorios.',
+        reconnect: 'Volver a conectar',
+        noInstallation:
+          'La app de KADRE todavía no está instalada en tu cuenta de GitHub: sin ella KADRE no puede crear repositorios.',
+        install: 'Instalar la app de KADRE en GitHub',
+        installMissingSlug: 'Pide al profesor el enlace para instalar la app de KADRE.',
+        accessAll: 'Acceso a todos los repositorios de {account}',
+        accessSelected: 'Acceso a {n} repositorios elegidos de {account}',
+        manage: 'Gestionar en GitHub',
+        newReposNote: 'Los repositorios que crea KADRE se añaden solos a este acceso.',
+        disconnect: 'Desconectar GitHub',
+        disconnectTitle: '¿Desconectar GitHub?',
+        disconnectBody:
+          'KADRE dejará de poder usar tu cuenta de GitHub y se cerrará la sesión. Tus repositorios no se tocan. Para volver, entra de nuevo con GitHub.',
+        disconnectConfirm: 'Desconectar',
+        cancel: 'Cancelar',
+        disconnectError: 'GitHub no ha confirmado la desconexión. Vuelve a intentarlo.',
+      },
+      platforms: {
+        heading: 'Plataformas de despliegue',
+        intro:
+          'Elige dónde sueles publicar. KADRE no guarda claves de estas plataformas: solo recuerda tu preferida.',
+        preferred: 'Plataforma preferida',
+        saved: 'Preferencia guardada.',
+        saveError: 'No se ha podido guardar la preferencia.',
+        clear: 'Sin preferencia',
+        signup: 'Crear cuenta gratuita',
+        pagesNote: 'Usa tu cuenta de GitHub: se activa en Settings → Pages del repositorio.',
+        accessNote:
+          'Si al importar un repositorio nuevo no aparece en la lista, la app de esta plataforma en GitHub solo tiene acceso a algunos repositorios: añádelo desde GitHub.',
+        accessLink: 'Aplicaciones instaladas en GitHub',
       },
     },
     welcome: {
@@ -712,6 +797,51 @@ export const TRANSLATIONS: Record<Locale, AppTranslations> = {
         genericError: 'Qualcosa non ha funzionato. Riprova.',
         added: '«{login}» invitato.',
         removed: 'Invito di «{login}» rimosso; sessioni chiuse: {n}.',
+      },
+      connections: 'Collegamenti',
+    },
+    connections: {
+      title: 'Collegamenti',
+      intro:
+        'Da qui KADRE si collega al tuo account GitHub per creare il repository del tuo sito. Le piattaforme di deploy non hanno bisogno di chiavi: le colleghi tu dal loro pannello quando pubblichi.',
+      back: 'Torna a KADRE',
+      loading: 'Caricamento dei collegamenti…',
+      loadError: 'Non è stato possibile caricare i collegamenti.',
+      retry: 'Riprova',
+      github: {
+        heading: 'GitHub',
+        connectedAs: 'Collegato come',
+        expired: 'Il collegamento con GitHub è scaduto o è stato revocato. Ricollegati perché KADRE possa creare repository.',
+        reconnect: 'Ricollega',
+        noInstallation:
+          'L’app di KADRE non è ancora installata sul tuo account GitHub: senza di essa KADRE non può creare repository.',
+        install: 'Installa l’app di KADRE su GitHub',
+        installMissingSlug: 'Chiedi al docente il link per installare l’app di KADRE.',
+        accessAll: 'Accesso a tutti i repository di {account}',
+        accessSelected: 'Accesso a {n} repository scelti di {account}',
+        manage: 'Gestisci su GitHub',
+        newReposNote: 'I repository creati da KADRE si aggiungono da soli a questo accesso.',
+        disconnect: 'Scollega GitHub',
+        disconnectTitle: 'Scollegare GitHub?',
+        disconnectBody:
+          'KADRE non potrà più usare il tuo account GitHub e la sessione verrà chiusa. I tuoi repository non vengono toccati. Per tornare, accedi di nuovo con GitHub.',
+        disconnectConfirm: 'Scollega',
+        cancel: 'Annulla',
+        disconnectError: 'GitHub non ha confermato lo scollegamento. Riprova.',
+      },
+      platforms: {
+        heading: 'Piattaforme di deploy',
+        intro:
+          'Scegli dove pubblichi di solito. KADRE non salva chiavi di queste piattaforme: ricorda solo la tua preferita.',
+        preferred: 'Piattaforma preferita',
+        saved: 'Preferenza salvata.',
+        saveError: 'Non è stato possibile salvare la preferenza.',
+        clear: 'Nessuna preferenza',
+        signup: 'Crea un account gratuito',
+        pagesNote: 'Usa il tuo account GitHub: si attiva in Settings → Pages del repository.',
+        accessNote:
+          'Se importando un repository nuovo non lo trovi nell’elenco, l’app di questa piattaforma su GitHub ha accesso solo ad alcuni repository: aggiungilo da GitHub.',
+        accessLink: 'Applicazioni installate su GitHub',
       },
     },
     welcome: {
