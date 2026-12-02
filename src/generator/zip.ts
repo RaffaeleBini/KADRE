@@ -2,16 +2,7 @@ import JSZip from 'jszip';
 import { Locale } from '../i18n/translations';
 import { GeneratedFile, SiteContent } from '../types/builder';
 import { sanitizeRepoSlug } from './context';
-
-async function fetchImageAsBlob(url: string): Promise<Blob | null> {
-  try {
-    const response = await fetch(url);
-    if (!response.ok) return null;
-    return await response.blob();
-  } catch {
-    return null;
-  }
-}
+import { collectAssetFiles } from './assets';
 
 export async function downloadRepositoryZip(
   files: GeneratedFile[],
@@ -26,29 +17,8 @@ export async function downloadRepositoryZip(
     zip.file(file.path, file.content);
   }
 
-  const heroBlob = await fetchImageAsBlob(content.heroImageUrl);
-  if (heroBlob) {
-    zip.file(
-      `public/assets/${content.heroImageName || (locale === 'it' ? 'copertina.jpg' : 'portada.jpg')}`,
-      heroBlob
-    );
-  }
-
-  if (content.logoDataUrl) {
-    const logoBlob = await fetchImageAsBlob(content.logoDataUrl);
-    if (logoBlob) {
-      zip.file('public/assets/logo-marca.png', logoBlob);
-    }
-  }
-
-  for (let i = 0; i < content.catalogItems.length; i++) {
-    const item = content.catalogItems[i];
-    if (item.imageUrl) {
-      const itemBlob = await fetchImageAsBlob(item.imageUrl);
-      if (itemBlob) {
-        zip.file(`public/assets/catalogo-${i + 1}.jpg`, itemBlob);
-      }
-    }
+  for (const asset of await collectAssetFiles(content, locale)) {
+    zip.file(asset.path, asset.blob);
   }
 
   const blob = await zip.generateAsync({ type: 'blob' });

@@ -166,7 +166,7 @@ describe('me y logout', () => {
   it('con sesión: datos públicos del usuario, sin tokens', async () => {
     const session = await sessionOf('profeadmin', 5);
     const body = await (await me.fetch(req('/api/auth/me', { cookies: { kadre_session: session } }))).json();
-    expect(body.user).toEqual({ id: 1, login: 'profeadmin', name: 'Nombre profeadmin', avatarUrl: 'https://avatars.test/5', isAdmin: true });
+    expect(body.user).toEqual({ id: 1, login: 'profeadmin', name: 'Nombre profeadmin', avatarUrl: 'https://avatars.test/5', isAdmin: true, preferredPlatform: null });
     expect(JSON.stringify(body)).not.toMatch(/ghu_|ghr_/);
   });
   it('sesión caducada: no vale', async () => {

@@ -59,6 +59,44 @@ export interface AppTranslations {
     };
     connections: string;
   };
+  publish: {
+    heading: string;
+    loginPrompt: string;
+    login: string;
+    willCreate: string;
+    privateRepo: string;
+    publicRepo: string;
+    branchLabel: string;
+    button: string;
+    busy: string;
+    stages: { checking: string; creating: string; uploading: string; committing: string };
+    successTitle: string;
+    successBody: string;
+    openRepo: string;
+    nextStepTitle: string;
+    nextStep: Record<'github-pages' | 'vercel' | 'netlify' | 'cloudflare' | 'node-server', string>;
+    importButton: Record<'github-pages' | 'vercel' | 'netlify' | 'cloudflare' | 'node-server', string>;
+    accessNote: string;
+    accessLink: string;
+    preferredHint: string;
+    usePreferred: string;
+    pagesPrivateWarning: string;
+    errors: {
+      'image-too-large': string;
+      'repo-exists': string;
+      'invalid-repo': string;
+      'invalid-branch': string;
+      'app-not-installed': string;
+      'github-reconnect': string;
+      unauthenticated: string;
+      network: string;
+      unknown: string;
+    };
+    openConnections: string;
+    reconnect: string;
+    commitMessage: string;
+    repoDescription: string;
+  };
   connections: {
     title: string;
     intro: string;
@@ -396,6 +434,61 @@ export const TRANSLATIONS: Record<Locale, AppTranslations> = {
         removed: 'Invitación de «{login}» quitada; sesiones cerradas: {n}.',
       },
       connections: 'Conexiones',
+    },
+    publish: {
+      heading: 'Publicar en GitHub',
+      loginPrompt: 'Entra con GitHub y KADRE creará el repositorio en tu cuenta con un clic, sin usar la terminal.',
+      login: 'Entrar con GitHub',
+      willCreate: 'Se creará',
+      privateRepo: 'privado',
+      publicRepo: 'público',
+      branchLabel: 'rama',
+      button: 'Crear repositorio y publicar',
+      busy: 'Publicando…',
+      stages: {
+        checking: 'Preparando archivos e imágenes…',
+        creating: 'Creando el repositorio en GitHub…',
+        uploading: 'Subiendo imágenes ({done}/{total})…',
+        committing: 'Guardando el sitio en un único commit…',
+      },
+      successTitle: 'Repositorio publicado',
+      successBody: 'Tu web está en GitHub con un único commit.',
+      openRepo: 'Abrir en GitHub',
+      nextStepTitle: 'Siguiente paso: desplegar',
+      nextStep: {
+        'github-pages': 'Activa GitHub Pages en los ajustes del repositorio (fuente: GitHub Actions). El primer despliegue falla hasta que lo actives (GitHub te avisará por email): después, en la pestaña Actions, vuelve a ejecutar el flujo «Desplegar en GitHub Pages».',
+        vercel: 'Vercel abre el repositorio ya seleccionado: revisa y pulsa «Deploy».',
+        netlify: 'En Netlify elige GitHub y busca el repositorio en la lista.',
+        cloudflare: 'En Cloudflare elige «Continue with GitHub» y selecciona el repositorio.',
+        'node-server': 'En Render crea un «Web Service» y elige el repositorio. Las variables de entorno están en el README.',
+      },
+      importButton: {
+        'github-pages': 'Abrir ajustes de Pages',
+        vercel: 'Importar en Vercel',
+        netlify: 'Importar en Netlify',
+        cloudflare: 'Importar en Cloudflare',
+        'node-server': 'Crear servicio en Render',
+      },
+      accessNote: 'Si el repositorio no aparece, la app de la plataforma en GitHub solo tiene acceso a algunos repositorios: añádelo desde',
+      accessLink: 'las aplicaciones instaladas en GitHub',
+      preferredHint: 'Tu plataforma preferida es {platform}.',
+      usePreferred: 'Usarla',
+      pagesPrivateWarning: 'Con una cuenta gratuita de GitHub, GitHub Pages solo funciona con repositorios públicos. Elige «Público» o otra plataforma.',
+      errors: {
+        'image-too-large': 'La imagen «{detail}» pesa más de 3 MB: redúcela o descarga el ZIP.',
+        'repo-exists': 'Ya tienes un repositorio con ese nombre. Cambia el nombre en el formulario (KADRE nunca sobrescribe un repositorio existente).',
+        'invalid-repo': 'Ese nombre de repositorio no es válido para GitHub.',
+        'invalid-branch': 'Ese nombre de rama no es válido.',
+        'app-not-installed': 'La app de KADRE no está instalada en tu cuenta de GitHub o no puede crear repositorios.',
+        'github-reconnect': 'La conexión con GitHub ha caducado. Vuelve a conectar y repite la publicación.',
+        unauthenticated: 'Tu sesión ha terminado. Vuelve a entrar con GitHub.',
+        network: 'No hay conexión. Comprueba la red y vuelve a intentarlo.',
+        unknown: 'GitHub no ha completado la publicación. Si el repositorio se creó vacío, bórralo en GitHub o cambia el nombre y vuelve a intentarlo.',
+      },
+      openConnections: 'Abrir Conexiones',
+      reconnect: 'Volver a conectar',
+      commitMessage: 'Sitio inicial generado con KADRE',
+      repoDescription: 'Sitio web generado con KADRE',
     },
     connections: {
       title: 'Conexiones',
@@ -799,6 +892,61 @@ export const TRANSLATIONS: Record<Locale, AppTranslations> = {
         removed: 'Invito di «{login}» rimosso; sessioni chiuse: {n}.',
       },
       connections: 'Collegamenti',
+    },
+    publish: {
+      heading: 'Pubblica su GitHub',
+      loginPrompt: 'Accedi con GitHub e KADRE creerà il repository nel tuo account con un clic, senza usare il terminale.',
+      login: 'Accedi con GitHub',
+      willCreate: 'Verrà creato',
+      privateRepo: 'privato',
+      publicRepo: 'pubblico',
+      branchLabel: 'branch',
+      button: 'Crea il repository e pubblica',
+      busy: 'Pubblicazione in corso…',
+      stages: {
+        checking: 'Preparazione di file e immagini…',
+        creating: 'Creazione del repository su GitHub…',
+        uploading: 'Caricamento delle immagini ({done}/{total})…',
+        committing: 'Salvataggio del sito in un unico commit…',
+      },
+      successTitle: 'Repository pubblicato',
+      successBody: 'Il tuo sito è su GitHub con un unico commit.',
+      openRepo: 'Apri su GitHub',
+      nextStepTitle: 'Passo successivo: il deploy',
+      nextStep: {
+        'github-pages': 'Attiva GitHub Pages nelle impostazioni del repository (sorgente: GitHub Actions). Il primo deploy fallisce finché non lo attivi (GitHub ti avvisa per email): poi, nella scheda Actions, rilancia il workflow «Desplegar en GitHub Pages».',
+        vercel: 'Vercel apre il repository già selezionato: controlla e premi «Deploy».',
+        netlify: 'Su Netlify scegli GitHub e cerca il repository nell’elenco.',
+        cloudflare: 'Su Cloudflare scegli «Continue with GitHub» e seleziona il repository.',
+        'node-server': 'Su Render crea un «Web Service» e scegli il repository. Le variabili d’ambiente sono nel README.',
+      },
+      importButton: {
+        'github-pages': 'Apri le impostazioni di Pages',
+        vercel: 'Importa su Vercel',
+        netlify: 'Importa su Netlify',
+        cloudflare: 'Importa su Cloudflare',
+        'node-server': 'Crea il servizio su Render',
+      },
+      accessNote: 'Se il repository non compare, l’app della piattaforma su GitHub ha accesso solo ad alcuni repository: aggiungilo da',
+      accessLink: 'le applicazioni installate su GitHub',
+      preferredHint: 'La tua piattaforma preferita è {platform}.',
+      usePreferred: 'Usala',
+      pagesPrivateWarning: 'Con un account GitHub gratuito, GitHub Pages funziona solo con repository pubblici. Scegli «Pubblico» o un’altra piattaforma.',
+      errors: {
+        'image-too-large': 'L’immagine «{detail}» supera i 3 MB: riducila o scarica lo ZIP.',
+        'repo-exists': 'Hai già un repository con questo nome. Cambia il nome nel modulo (KADRE non sovrascrive mai un repository esistente).',
+        'invalid-repo': 'Questo nome di repository non è valido per GitHub.',
+        'invalid-branch': 'Questo nome di branch non è valido.',
+        'app-not-installed': 'L’app di KADRE non è installata sul tuo account GitHub o non può creare repository.',
+        'github-reconnect': 'Il collegamento con GitHub è scaduto. Ricollegati e ripeti la pubblicazione.',
+        unauthenticated: 'La sessione è terminata. Accedi di nuovo con GitHub.',
+        network: 'Nessuna connessione. Controlla la rete e riprova.',
+        unknown: 'GitHub non ha completato la pubblicazione. Se il repository è stato creato vuoto, cancellalo su GitHub o cambia nome e riprova.',
+      },
+      openConnections: 'Apri Collegamenti',
+      reconnect: 'Ricollega',
+      commitMessage: 'Sito iniziale generato con KADRE',
+      repoDescription: 'Sito web generato con KADRE',
     },
     connections: {
       title: 'Collegamenti',

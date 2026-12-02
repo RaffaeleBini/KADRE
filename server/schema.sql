@@ -45,3 +45,19 @@ CREATE TABLE IF NOT EXISTS github_tokens (
 -- Fase 8.3: plataforma de despliegue preferida (la elige cada usuario en «Conexiones»).
 ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_platform TEXT
   CHECK (preferred_platform IN ('github-pages', 'vercel', 'netlify', 'cloudflare', 'node-server'));
+
+-- Fase 8.4: repositorios creados con «Publicar en GitHub». La subida final (que reescribe la
+-- rama con force) solo se permite en un repositorio creado por esta misma publicación.
+CREATE TABLE IF NOT EXISTS publications (
+  id              BIGSERIAL PRIMARY KEY,
+  user_id         BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  owner           TEXT NOT NULL,
+  repo            TEXT NOT NULL,
+  default_branch  TEXT NOT NULL,
+  html_url        TEXT NOT NULL,
+  status          TEXT NOT NULL DEFAULT 'created' CHECK (status IN ('created', 'done')),
+  commit_sha      TEXT,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+  finished_at     TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS publications_user_id_idx ON publications(user_id);

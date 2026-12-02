@@ -22,6 +22,7 @@ export interface SessionUser {
   name: string | null;
   avatarUrl: string | null;
   isAdmin: boolean;
+  preferredPlatform: string | null;
 }
 
 export function githubConfig(): { clientId: string; clientSecret: string } | null {
@@ -118,15 +119,28 @@ export async function createSession(userId: number): Promise<string> {
 export async function getSessionUser(request: Request): Promise<SessionUser | null> {
   const token = parseCookies(request)[SESSION_COOKIE];
   if (!token) return null;
-  const { rows } = await getPool().query<{ id: string; login: string; name: string | null; avatar_url: string | null }>(
-    `SELECT u.id, u.login, u.name, u.avatar_url
+  const { rows } = await getPool().query<{
+    id: string;
+    login: string;
+    name: string | null;
+    avatar_url: string | null;
+    preferred_platform: string | null;
+  }>(
+    `SELECT u.id, u.login, u.name, u.avatar_url, u.preferred_platform
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.id_hash = $1 AND s.expires_at > now()`,
     [sha256(token)]
   );
   const u = rows[0];
   if (!u) return null;
-  return { id: Number(u.id), login: u.login, name: u.name, avatarUrl: u.avatar_url, isAdmin: isAdmin(u.login) };
+  return {
+    id: Number(u.id),
+    login: u.login,
+    name: u.name,
+    avatarUrl: u.avatar_url,
+    isAdmin: isAdmin(u.login),
+    preferredPlatform: u.preferred_platform,
+  };
 }
 
 export async function deleteSession(request: Request): Promise<void> {

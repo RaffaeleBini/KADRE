@@ -45,10 +45,12 @@ export function ConnectionsPage({
   locale,
   onBack,
   onDisconnected,
+  onPreferredChange,
 }: {
   locale: Locale;
   onBack: () => void;
   onDisconnected: () => void;
+  onPreferredChange: (platform: DeployPlatform | null) => void;
 }) {
   const t = TRANSLATIONS[locale].connections;
   const platformT = TRANSLATIONS[locale].exportStep.platforms;
@@ -90,6 +92,7 @@ export function ConnectionsPage({
       });
       if (!r.ok) throw new Error(String(r.status));
       setSaveMsg({ kind: 'ok', text: t.platforms.saved });
+      onPreferredChange(value);
     } catch {
       setData((d) => (d ? { ...d, preferredPlatform: previous } : d));
       setSaveMsg({ kind: 'error', text: t.platforms.saveError });

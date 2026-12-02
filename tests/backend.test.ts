@@ -13,7 +13,7 @@ let db: Awaited<ReturnType<typeof startTestDatabase>>;
 
 beforeAll(async () => {
   db = await startTestDatabase(PORT);
-  await getPool().query('DROP TABLE github_tokens, sessions, invites, users'); // el test de esquema parte de cero
+  await getPool().query('DROP TABLE publications, github_tokens, sessions, invites, users'); // el test de esquema parte de cero
 }, 60_000);
 afterAll(() => db.stop());
 
@@ -50,14 +50,14 @@ describe('/api/health', () => {
 });
 
 describe('esquema', () => {
-  it('se aplica dos veces sin errores y crea las 4 tablas', async () => {
+  it('se aplica dos veces sin errores y crea las 5 tablas', async () => {
     process.env.DATABASE_URL = `postgresql://kadre:kadre@127.0.0.1:${PORT}/kadre_test`;
     await migrate();
     await migrate();
     const { rows } = await getPool().query(
       "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY 1"
     );
-    expect(rows.map((r) => r.table_name)).toEqual(['github_tokens', 'invites', 'sessions', 'users']);
+    expect(rows.map((r) => r.table_name)).toEqual(['github_tokens', 'invites', 'publications', 'sessions', 'users']);
   });
 
   it('las invitaciones solo aceptan logins en minúsculas', async () => {

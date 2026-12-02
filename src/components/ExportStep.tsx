@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { AuthState } from '../auth/useAuth';
+import { PublishPanel } from './PublishPanel';
 import {
   ArrowLeft,
   Check,
@@ -40,6 +42,8 @@ interface ExportStepProps {
   githubConfig: GithubExportConfig;
   onUpdateGithubConfig: (next: GithubExportConfig) => void;
   onBack: () => void;
+  auth: AuthState;
+  onOpenConnections: () => void;
 }
 
 
@@ -55,6 +59,8 @@ export function ExportStep({
   githubConfig,
   onUpdateGithubConfig,
   onBack,
+  auth,
+  onOpenConnections,
 }: ExportStepProps) {
   const t = TRANSLATIONS[locale].exportStep;
   const scriptFilename = getExportScriptFilename(locale);
@@ -169,9 +175,9 @@ npm run dev`;
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-5 space-y-5">
+        <div className="min-w-0 lg:col-span-5 space-y-5">
           <div className="hud-frame border border-[#D0D5DF] bg-white p-6 dark:border-[#262B36] dark:bg-[#111318] space-y-5">
-            <div className="flex items-center justify-between border-b border-[#D0D5DF] pb-3.5 dark:border-[#262B36]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D0D5DF] pb-3.5 dark:border-[#262B36]">
               <div className="flex items-center gap-2">
                 <GitBranch className="h-4 w-4 text-[#9A7400] dark:text-[#F5C400]" />
                 <h2 className="text-sm font-bold text-[#111318] dark:text-[#F4F6F9]">
@@ -327,7 +333,19 @@ npm run dev`;
           </div>
         </div>
 
-        <div className="lg:col-span-7 space-y-4">
+        <div className="min-w-0 lg:col-span-7 space-y-4">
+          <PublishPanel
+            locale={locale}
+            auth={auth}
+            files={generatedFiles}
+            content={content}
+            githubConfig={githubConfig}
+            repoName={cleanRepo}
+            branch={branch}
+            stackId={stack.id}
+            onUpdateGithubConfig={onUpdateGithubConfig}
+            onOpenConnections={onOpenConnections}
+          />
           <div className="hud-frame border border-[#D0D5DF] bg-white p-6 dark:border-[#262B36] dark:bg-[#111318] space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D0D5DF] pb-4 dark:border-[#262B36]">
               <div>
@@ -609,7 +627,7 @@ npm run dev`;
         </div>
 
         <div className="grid lg:grid-cols-12">
-          <div className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-[#D0D5DF] dark:border-[#262B36] max-h-[460px] overflow-y-auto divide-y divide-[#D0D5DF]/60 dark:divide-[#262B36]/60">
+          <div className="min-w-0 lg:col-span-3 border-b lg:border-b-0 lg:border-r border-[#D0D5DF] dark:border-[#262B36] max-h-[460px] overflow-y-auto divide-y divide-[#D0D5DF]/60 dark:divide-[#262B36]/60">
             {generatedFiles.map((file) => {
               const active = file.path === activeFile.path;
               return (
@@ -630,7 +648,7 @@ npm run dev`;
             })}
           </div>
 
-          <div className="lg:col-span-9 flex flex-col bg-[#F8F9FB] dark:bg-[#0A0B0D]">
+          <div className="min-w-0 lg:col-span-9 flex flex-col bg-[#F8F9FB] dark:bg-[#0A0B0D]">
             <div className="flex items-center justify-between gap-3 border-b border-[#D0D5DF] bg-white px-4 py-2 dark:border-[#262B36] dark:bg-[#151820]">
               <span className="text-xs text-[#4B5565] dark:text-[#9BA4B5] truncate">
                 {activeFile.description}

@@ -418,6 +418,7 @@ export default function App() {
               setShowConnections(false);
               auth.forget();
             }}
+            onPreferredChange={(preferredPlatform) => auth.patchUser({ preferredPlatform })}
           />
         ) : null}
 
@@ -504,6 +505,11 @@ export default function App() {
             githubConfig={githubConfig}
             onUpdateGithubConfig={setGithubConfig}
             onBack={() => navigateTo('content')}
+            auth={auth}
+            onOpenConnections={() => {
+              setShowConnections(true);
+              window.scrollTo({ top: 0 });
+            }}
           />
         ) : null}
       </main>

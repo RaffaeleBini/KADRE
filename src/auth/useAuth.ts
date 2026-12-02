@@ -4,6 +4,7 @@
  * no se ofrece: el configurador y el ZIP siguen funcionando igual.
  */
 import { useCallback, useEffect, useState } from 'react';
+import { DeployPlatform } from '../types/builder';
 
 export interface AuthUser {
   id: number;
@@ -11,6 +12,7 @@ export interface AuthUser {
   name: string | null;
   avatarUrl: string | null;
   isAdmin: boolean;
+  preferredPlatform: DeployPlatform | null;
 }
 
 export interface AuthState {
@@ -20,6 +22,8 @@ export interface AuthState {
   logout: () => Promise<void>;
   /** Olvida la sesión en el navegador (el servidor ya la ha cerrado). */
   forget: () => void;
+  /** Actualiza datos del usuario ya guardados en el servidor (p. ej. la plataforma preferida). */
+  patchUser: (patch: Partial<AuthUser>) => void;
 }
 
 export const LOGIN_URL = '/api/auth/github';
@@ -52,7 +56,12 @@ export function useAuth(): AuthState {
 
   const forget = useCallback(() => setState((s) => ({ ...s, user: null })), []);
 
-  return { ...state, logout, forget };
+  const patchUser = useCallback(
+    (patch: Partial<AuthUser>) => setState((s) => (s.user ? { ...s, user: { ...s.user, ...patch } } : s)),
+    []
+  );
+
+  return { ...state, logout, forget, patchUser };
 }
 
 /** Lee y quita de la URL el resultado del inicio de sesión (`?login=ok|not-invited|…`). */
