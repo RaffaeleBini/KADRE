@@ -78,7 +78,9 @@ export function takeLoginResult(): { result: LoginResult; login: string | null }
     error: 'error',
     unavailable: 'unavailable',
   };
-  const login = url.searchParams.get('as');
+  const asParam = url.searchParams.get('as');
+  // solo un login con forma válida de GitHub; cualquier otra cosa se ignora
+  const login = asParam && /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i.test(asParam) ? asParam : null;
   url.searchParams.delete('login');
   url.searchParams.delete('as');
   window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);

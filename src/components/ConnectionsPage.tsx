@@ -285,6 +285,20 @@ export function ConnectionsPage({
             </div>
           </fieldset>
 
+          <section className={`${card} mt-6`} aria-labelledby={`${platformsHeadingId}-privacy`}>
+            <h2 id={`${platformsHeadingId}-privacy`} className="text-xl font-bold">
+              {t.privacy.heading}
+            </h2>
+            <p className={`mt-1 text-sm ${muted}`}>{t.privacy.intro}</p>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
+              {t.privacy.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className={`mt-3 text-sm ${muted}`}>{t.privacy.notStored}</p>
+            <p className={`mt-1 text-sm ${muted}`}>{t.privacy.remove}</p>
+          </section>
+
           {/* Confirmación de desconexión: el foco empieza en la acción segura (Cancelar) */}
           <dialog
             ref={confirmRef}

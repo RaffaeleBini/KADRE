@@ -15,6 +15,28 @@ interface Invite {
 
 const API = '/api/admin/invites';
 
+/**
+ * Avatar público de la cuenta invitada (github.com/<login>.png). Sirve para comprobar de un vistazo
+ * que el login es de la persona correcta: si la cuenta no existe, GitHub responde 404 y se ve un hueco.
+ */
+function InviteAvatar({ login }: { login: string }) {
+  const [failed, setFailed] = useState(false);
+  return failed ? (
+    <span aria-hidden="true" className="h-8 w-8 shrink-0 border border-dashed border-[#D0D5DF] dark:border-[#262B36]" />
+  ) : (
+    <img
+      src={`https://github.com/${encodeURIComponent(login)}.png?size=64`}
+      alt=""
+      width={32}
+      height={32}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className="h-8 w-8 shrink-0 border border-[#D0D5DF] dark:border-[#262B36]"
+    />
+  );
+}
+
 export function InvitesDialog({ locale, open, onClose }: { locale: Locale; open: boolean; onClose: () => void }) {
   const t = TRANSLATIONS[locale].account.invitesDialog;
   const ref = useRef<HTMLDialogElement>(null);
@@ -158,6 +180,7 @@ export function InvitesDialog({ locale, open, onClose }: { locale: Locale; open:
           <ul className="divide-y divide-[#D0D5DF] border border-[#D0D5DF] bg-white dark:divide-[#262B36] dark:border-[#262B36] dark:bg-[#0A0B0D]">
             {invites.map((inv) => (
               <li key={inv.login} className="flex items-center gap-3 px-3 py-2">
+                <InviteAvatar login={inv.login} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-mono text-sm">{inv.login}</p>
                   <p className="truncate text-xs text-[#4B5565] dark:text-[#9BA4B5]">

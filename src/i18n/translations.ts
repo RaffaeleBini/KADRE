@@ -135,6 +135,13 @@ export interface AppTranslations {
       accessNote: string;
       accessLink: string;
     };
+    privacy: {
+      heading: string;
+      intro: string;
+      items: string[];
+      notStored: string;
+      remove: string;
+    };
   };
   welcome: {
     kicker: string;
@@ -532,6 +539,18 @@ export const TRANSLATIONS: Record<Locale, AppTranslations> = {
         accessNote:
           'Si al importar un repositorio nuevo no aparece en la lista, la app de esta plataforma en GitHub solo tiene acceso a algunos repositorios: añádelo desde GitHub.',
         accessLink: 'Aplicaciones instaladas en GitHub',
+      },
+      privacy: {
+        heading: 'Privacidad: qué guarda KADRE de ti',
+        intro: 'Solo si entras con GitHub. Quien usa KADRE sin iniciar sesión no deja ningún dato en el servidor.',
+        items: [
+          'Tu usuario de GitHub, tu nombre público y la URL de tu avatar.',
+          'El token de acceso a GitHub, cifrado, para crear tus repositorios; se renueva solo y lo borras al desconectar.',
+          'Una sesión (solo se guarda su huella) que caduca a los 30 días.',
+          'La plataforma de despliegue preferida y un registro de los repositorios que KADRE ha creado por ti (cuenta, nombre y fecha).',
+        ],
+        notStored: 'No guarda tu correo, tus borradores (se quedan en este navegador) ni claves de ninguna plataforma de despliegue.',
+        remove: 'Con «Desconectar GitHub» se revoca el acceso, se borran el token y las sesiones. Para que se borren también el resto de datos, pídeselo al profesor.',
       },
     },
     welcome: {
@@ -990,6 +1009,18 @@ export const TRANSLATIONS: Record<Locale, AppTranslations> = {
         accessNote:
           'Se importando un repository nuovo non lo trovi nell’elenco, l’app di questa piattaforma su GitHub ha accesso solo ad alcuni repository: aggiungilo da GitHub.',
         accessLink: 'Applicazioni installate su GitHub',
+      },
+      privacy: {
+        heading: 'Privacy: cosa salva KADRE di te',
+        intro: 'Solo se accedi con GitHub. Chi usa KADRE senza accedere non lascia alcun dato sul server.',
+        items: [
+          'Il tuo username GitHub, il nome pubblico e l’URL dell’avatar.',
+          'Il token di accesso a GitHub, cifrato, per creare i tuoi repository; si rinnova da solo e lo cancelli scollegando.',
+          'Una sessione (si salva solo la sua impronta) che scade dopo 30 giorni.',
+          'La piattaforma di deploy preferita e un registro dei repository creati da KADRE per te (account, nome e data).',
+        ],
+        notStored: 'Non salva la tua email, le tue bozze (restano in questo browser) né chiavi di alcuna piattaforma di deploy.',
+        remove: 'Con «Scollega GitHub» si revoca l’accesso e si cancellano token e sessioni. Per cancellare anche gli altri dati, chiedilo al docente.',
       },
     },
     welcome: {
