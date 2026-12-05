@@ -1,4 +1,4 @@
-import { ArrowRight, Layers, Cpu, Palette, GitBranch, FolderDown } from 'lucide-react';
+import { ArrowRight, BookOpen, Layers, Cpu, Palette, GitBranch, FolderDown } from 'lucide-react';
 import { GENERATED_ASSETS } from '../data/presets';
 import { Locale, TRANSLATIONS } from '../i18n/translations';
 
@@ -60,6 +60,17 @@ export function WelcomeView({
                   </span>
                 </button>
               ) : null}
+
+              {/* El manual es una página estática propia (public/manual); se abre en otra pestaña */}
+              <a
+                href={`manual/index.html#${locale}`}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex h-12 items-center gap-2 border border-[#D0D5DF] bg-white px-5 text-sm font-medium text-[#111318] transition-colors hover:border-[#9A7400] dark:border-[#262B36] dark:bg-[#111318] dark:text-[#F4F6F9] dark:hover:border-[#F5C400] whitespace-nowrap cursor-pointer"
+              >
+                <BookOpen className="h-4 w-4" aria-hidden="true" />
+                <span>{t.manualCta}</span>
+              </a>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#4B5565] dark:text-[#9BA4B5] tabular-nums">

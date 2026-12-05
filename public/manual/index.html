@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Manuale di KADRE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: indice fisso a sinistra (si impila su telefono), colonna di lettura da 70ch, passi numerati come nell'app */
+:root{
+  --bg:#F3F4F6; --panel:#FFFFFF; --fg:#111318; --muted:#4B5565; --line:#D0D5DF;
+  --accent:#F5C400; --accent-ink:#8A6A00; --on-accent:#0A0B0D; --code:#E9ECF1; --note:#FFF6CC;
+  --f-head:'Archivo','Arial Narrow',system-ui,sans-serif;
+  --f-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A0B0D; --panel:#111318; --fg:#F4F6F9; --muted:#9BA4B5; --line:#262B36;
+  --accent:#F5C400; --accent-ink:#F5C400; --on-accent:#0A0B0D; --code:#0A0B0D; --note:#2A2400; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A0B0D; --panel:#111318; --fg:#F4F6F9; --muted:#9BA4B5; --line:#262B36;
+  --accent:#F5C400; --accent-ink:#F5C400; --on-accent:#0A0B0D; --code:#0A0B0D; --note:#2A2400; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.65;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;background-position:-1px -1px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding-block:20px 64px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:2px solid var(--accent);
+  display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:12px 0;margin-bottom:28px}
+.brand{font-family:var(--f-head);font-weight:800;font-size:1.35rem;letter-spacing:.12em}
+.brand small{font-family:var(--f-mono);font-weight:400;font-size:.72rem;letter-spacing:.08em;color:var(--muted);margin-left:10px}
+.tools{display:flex;gap:8px}
+.tools button{font:600 .8rem var(--f-mono);letter-spacing:.06em;padding:8px 14px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+.tools button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.tools button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);align-self:start;font-size:.9rem}
+nav.toc p{font:600 .7rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+nav.toc a{display:block;padding:5px 12px;color:var(--muted);text-decoration:none;border-left:3px solid transparent;margin-left:-1px}
+nav.toc a:hover{color:var(--fg);border-left-color:var(--accent)}
+main{min-width:0;max-width:74ch}
+main section{background:var(--panel);border:1px solid var(--line);padding:28px clamp(18px,4vw,36px);margin-bottom:24px;scroll-margin-top:96px}
+.tag{font:600 .72rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 6px}
+h1{font-family:var(--f-head);font-weight:800;font-size:clamp(2rem,5vw,3rem);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h2{font-family:var(--f-head);font-weight:700;font-size:1.55rem;line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h3{font-family:var(--f-head);font-weight:700;font-size:1.05rem;margin:22px 0 6px}
+p{margin:0 0 12px} .lead{font-size:1.1rem;color:var(--muted)}
+ul,ol.steps{margin:0 0 14px;padding-left:1.3rem} li{margin-bottom:5px}
+code,kbd{font-family:var(--f-mono);font-size:.85em;background:var(--code);border:1px solid var(--line);padding:1px 6px}
+.btn{font-weight:700;border-bottom:2px solid var(--accent)}
+.note{background:var(--note);border-left:4px solid var(--accent);padding:12px 16px;margin:14px 0}
+.note b{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.tablewrap{overflow-x:auto;margin:12px 0 16px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{font:600 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--code)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0 16px}
+.cols div{border:1px solid var(--line);padding:12px 14px;min-width:0}
+.cols strong{display:block;font-family:var(--f-head);margin-bottom:2px}
+[data-l]{display:none} html[data-lang="it"] [data-l="it"],html[data-lang="es"] [data-l="es"]{display:block}
+html[data-lang="it"] span[data-l="it"],html[data-lang="es"] span[data-l="es"]{display:inline}
+html[data-lang="it"] nav [data-l="it"],html[data-lang="es"] nav [data-l="es"]{display:inline}
+footer{font:400 .78rem var(--f-mono);color:var(--muted);padding-top:8px}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)} nav.toc{position:static}
+  nav.toc ol{display:flex;flex-wrap:wrap;gap:4px 14px;border:0} nav.toc a{border:0;padding:3px 0;margin:0}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand">KADRE<small><span data-l="it">MANUALE D'USO</span><span data-l="es">MANUAL DE USO</span></small></div>
+  <div class="tools" role="group" aria-label="Lingua / Idioma">
+    <button type="button" id="b-it" data-set="it" aria-pressed="false">IT</button>
+    <button type="button" id="b-es" data-set="es" aria-pressed="false">ES</button>
+  </div>
+</header>
+
+<div class="grid">
+<nav class="toc" aria-label="Indice">
+  <p><span data-l="it">Indice</span><span data-l="es">Índice</span></p>
+  <ol>
+    <li><a href="#intro"><span data-l="it">Cos'è KADRE</span><span data-l="es">Qué es KADRE</span></a></li>
+    <li><a href="#inizio"><span data-l="it">Prima di iniziare</span><span data-l="es">Antes de empezar</span></a></li>
+    <li><a href="#p1"><span data-l="it">1 · Architettura</span><span data-l="es">1 · Arquitectura</span></a></li>
+    <li><a href="#p2"><span data-l="it">2 · Template</span><span data-l="es">2 · Plantilla</span></a></li>
+    <li><a href="#p3"><span data-l="it">3 · Stile</span><span data-l="es">3 · Estilo</span></a></li>
+    <li><a href="#p4"><span data-l="it">4 · Contenuto</span><span data-l="es">4 · Contenido</span></a></li>
+    <li><a href="#p5"><span data-l="it">5 · Esportare</span><span data-l="es">5 · Exportar</span></a></li>
+    <li><a href="#account"><span data-l="it">Account GitHub</span><span data-l="es">Cuenta GitHub</span></a></li>
+    <li><a href="#deploy"><span data-l="it">Mettere online</span><span data-l="es">Publicar en línea</span></a></li>
+    <li><a href="#problemi"><span data-l="it">Problemi frequenti</span><span data-l="es">Problemas frecuentes</span></a></li>
+  </ol>
+</nav>
+
+<main>
+<!-- ============ INTRO ============ -->
+<section id="intro">
+ <div data-l="it">
+  <p class="tag">Guida per chi usa KADRE</p>
+  <h1>Dal progetto al sito, in cinque passi</h1>
+  <p class="lead">KADRE ti guida a progettare un sito web a una pagina e ti consegna il repository completo, pronto per GitHub. Non serve programmare: rispondi, scegli, scrivi i tuoi testi e pubblica.</p>
+  <ul>
+   <li>Cinque passi, sempre nello stesso ordine: <b>Architettura, Template, Stile, Contenuto, GitHub</b>.</li>
+   <li>L'anteprima a destra cambia mentre lavori: quello che vedi è quello che esporti.</li>
+   <li>Puoi cambiare lingua (ES/IT) e tema (scuro/chiaro) dall'intestazione.</li>
+  </ul>
+ </div>
+ <div data-l="es">
+  <p class="tag">Guía para quien usa KADRE</p>
+  <h1>Del proyecto a la web, en cinco pasos</h1>
+  <p class="lead">KADRE te guía para diseñar una web de una sola página y te entrega el repositorio completo, listo para GitHub. No hace falta programar: responde, elige, escribe tus textos y publica.</p>
+  <ul>
+   <li>Cinco pasos, siempre en el mismo orden: <b>Arquitectura, Plantilla, Estilo, Contenido, GitHub</b>.</li>
+   <li>La vista previa de la derecha cambia mientras trabajas: lo que ves es lo que exportas.</li>
+   <li>Puedes cambiar el idioma (ES/IT) y el tema (oscuro/claro) desde la cabecera.</li>
+  </ul>
+ </div>
+</section>
+
+<!-- ============ PRIMA DI INIZIARE ============ -->
+<section id="inizio">
+ <div data-l="it">
+  <p class="tag">Prima di iniziare</p>
+  <h2>Con o senza account</h2>
+  <p>KADRE funziona in due modi. Scegli quello che ti serve: i primi quattro passi sono identici.</p>
+  <div class="tablewrap"><table>
+   <tr><th></th><th>Senza accedere</th><th>Con GitHub</th></tr>
+   <tr><td>Configuratore e anteprima</td><td>Sì</td><td>Sì</td></tr>
+   <tr><td>Download dello ZIP del sito</td><td>Sì</td><td>Sì</td></tr>
+   <tr><td>Pulsante <span class="btn">Crea il repository e pubblica</span></td><td>No</td><td>Sì, se sei stato invitato</td></tr>
+   <tr><td>Piattaforma di deploy preferita</td><td>No</td><td>Sì, salvata sul tuo account</td></tr>
+  </table></div>
+  <p><b>La bozza.</b> Il tuo lavoro si salva da solo <i>in questo browser</i>. Se torni dallo stesso computer trovi il pulsante <span class="btn">Riprendi</span> (<i>Bozza precedente</i>) nella schermata iniziale. Non viene salvato su nessun server: se cambi computer o browser, riparti da capo (oppure scarica il file JSON dei contenuti, vedi passo 4).</p>
+  <div class="note"><b>Per accedere con GitHub</b> serve un account GitHub gratuito e un invito: chi organizza il corso ti chiederà il tuo <i>nome utente</i> GitHub (non la password). Senza invito KADRE ti mostra un avviso e puoi continuare senza accedere.</div>
+ </div>
+ <div data-l="es">
+  <p class="tag">Antes de empezar</p>
+  <h2>Con o sin cuenta</h2>
+  <p>KADRE funciona de dos maneras. Elige la que necesites: los cuatro primeros pasos son idénticos.</p>
+  <div class="tablewrap"><table>
+   <tr><th></th><th>Sin iniciar sesión</th><th>Con GitHub</th></tr>
+   <tr><td>Configurador y vista previa</td><td>Sí</td><td>Sí</td></tr>
+   <tr><td>Descarga del ZIP del sitio</td><td>Sí</td><td>Sí</td></tr>
+   <tr><td>Botón <span class="btn">Crear repositorio y publicar</span></td><td>No</td><td>Sí, si te han invitado</td></tr>
+   <tr><td>Plataforma de despliegue preferida</td><td>No</td><td>Sí, guardada en tu cuenta</td></tr>
+  </table></div>
+  <p><b>El borrador.</b> Tu trabajo se guarda solo <i>en este navegador</i>. Si vuelves desde el mismo ordenador encontrarás el botón <span class="btn">Reanudar</span> (<i>Borrador anterior</i>) en la pantalla inicial. No se guarda en ningún servidor: si cambias de ordenador o de navegador, empiezas de cero (o descarga el archivo JSON de contenidos, ver paso 4).</p>
+  <div class="note"><b>Para entrar con GitHub</b> necesitas una cuenta de GitHub gratuita y una invitación: quien organiza el curso te pedirá tu <i>nombre de usuario</i> de GitHub (no la contraseña). Sin invitación KADRE muestra un aviso y puedes seguir sin iniciar sesión.</div>
+ </div>
+</section>
+
+<!-- ============ PASSO 1 ============ -->
+<section id="p1">
+ <div data-l="it">
+  <p class="tag">Passo 1 di 5 · Diagnosi dell'architettura</p>
+  <h2>Cinque domande, uno stack consigliato</h2>
+  <p>Rispondi alle domande una alla volta. Il pannello a destra ricalcola in tempo reale lo <b>stack consigliato</b>, con il perché della scelta.</p>
+  <ol class="steps">
+   <li><b>Obiettivo</b> · che tipo di sito vuoi: landing, SaaS, e-commerce, portfolio, editoriale o aziendale.</li>
+   <li><b>Server</b> · ti serve logica di server o solo frontend?</li>
+   <li><b>Dati</b> · come gestire e salvare i dati (nessuno, Markdown, database SQL).</li>
+   <li><b>Rendering</b> · modello di caricamento: statico, SPA o ibrido.</li>
+   <li><b>Integrazioni</b> · opzionali, anche più d'una: modulo di contatto, pagamenti, accesso utenti, analytics, due lingue.</li>
+  </ol>
+  <h3>Gli stack disponibili</h3>
+  <div class="cols">
+   <div><strong>Astro statico</strong>Il predefinito: veloce e semplice.</div>
+   <div><strong>React + Vite (SPA)</strong>Sito interattivo senza server.</div>
+   <div><strong>Astro ibrido</strong>Pagina statica più un endpoint di server (es. modulo).</div>
+   <div><strong>React + Express</strong>API leggera su un server Node.</div>
+   <div><strong>React + Express + PostgreSQL</strong>Con database vero.</div>
+  </div>
+  <p>Non sei obbligato a fidarti: <span class="btn">Preferisci scegliere un altro stack manualmente?</span> apre le alternative. Quelle non compatibili con le tue risposte sono segnate <i>Non disponibile</i>.</p>
+  <p>Quando sei pronto: <span class="btn">Conferma stack e scegli modello</span>.</p>
+ </div>
+ <div data-l="es">
+  <p class="tag">Paso 1 de 5 · Diagnóstico de arquitectura</p>
+  <h2>Cinco preguntas, un stack recomendado</h2>
+  <p>Responde las preguntas una a una. El panel de la derecha recalcula en tiempo real el <b>stack recomendado</b>, con el porqué de la elección.</p>
+  <ol class="steps">
+   <li><b>Objetivo</b> · qué tipo de web quieres: landing, SaaS, e-commerce, portfolio, editorial o corporativa.</li>
+   <li><b>Servidor</b> · ¿necesitas lógica de servidor o solo frontend?</li>
+   <li><b>Datos</b> · cómo gestionar y guardar los datos (ninguno, Markdown, base de datos SQL).</li>
+   <li><b>Renderizado</b> · modelo de carga: estático, SPA o híbrido.</li>
+   <li><b>Integraciones</b> · opcionales, puedes marcar varias: formulario de contacto, pagos, acceso de usuarios, analítica, dos idiomas.</li>
+  </ol>
+  <h3>Los stacks disponibles</h3>
+  <div class="cols">
+   <div><strong>Astro estático</strong>El predeterminado: rápido y sencillo.</div>
+   <div><strong>React + Vite (SPA)</strong>Web interactiva sin servidor.</div>
+   <div><strong>Astro híbrido</strong>Página estática más un endpoint de servidor (p. ej. el formulario).</div>
+   <div><strong>React + Express</strong>API ligera en un servidor Node.</div>
+   <div><strong>React + Express + PostgreSQL</strong>Con base de datos real.</div>
+  </div>
+  <p>No estás obligado a fiarte: <span class="btn">¿Prefieres elegir otro stack manualmente?</span> abre las alternativas. Las que no son compatibles con tus respuestas aparecen como <i>No disponible</i>.</p>
+  <p>Cuando estés listo: <span class="btn">Confirmar stack y elegir plantilla</span>.</p>
+ </div>
+</section>
+
+<!-- ============ PASSO 2 ============ -->
+<section id="p2">
+ <div data-l="it">
+  <p class="tag">Passo 2 di 5 · Template personalizzabili</p>
+  <h2>Scegli la struttura della pagina</h2>
+  <p>I template sono ordinati per compatibilità con il tuo stack; il migliore è segnato <i>Consigliato</i>. Sono sei:</p>
+  <ul>
+   <li><b>Lancio di Prodotto</b> · <b>Piattaforma SaaS Modulare</b> · <b>Studio e Architettura</b></li>
+   <li><b>Catalogo Tecnico e Commercio</b> · <b>Aziendale Industriale B2B</b> · <b>Editoriale e Documentazione</b></li>
+  </ul>
+  <h3>Le sezioni</h3>
+  <p>Sotto il template trovi i blocchi della pagina: portada (hero), metriche, funzioni, catalogo, prezzi, testimonianze, FAQ e contatto. Ogni blocco si può <b>attivare o nascondere</b> e si sposta con le frecce <i>su/giù</i>. I blocchi marcati <i>Obbligatoria</i> restano dove sono.</p>
+  <p>Avanti con <span class="btn">Personalizza stile e colori</span>.</p>
+ </div>
+ <div data-l="es">
+  <p class="tag">Paso 2 de 5 · Plantillas personalizables</p>
+  <h2>Elige la estructura de la página</h2>
+  <p>Las plantillas aparecen ordenadas por compatibilidad con tu stack; la mejor lleva la etiqueta <i>Recomendada</i>. Son seis:</p>
+  <ul>
+   <li><b>Lanzamiento de Producto</b> · <b>Plataforma SaaS Modular</b> · <b>Estudio y Arquitectura</b></li>
+   <li><b>Catálogo Técnico y Comercio</b> · <b>Corporativa Industrial B2B</b> · <b>Editorial y Documentación</b></li>
+  </ul>
+  <h3>Las secciones</h3>
+  <p>Debajo de la plantilla están los bloques de la página: portada (hero), métricas, capacidades, catálogo, precios, testimonios, preguntas frecuentes y contacto. Cada bloque se puede <b>activar u ocultar</b> y se mueve con las flechas <i>subir/bajar</i>. Los bloques marcados <i>Obligatoria</i> no se mueven.</p>
+  <p>Sigue con <span class="btn">Personalizar estilo y colores</span>.</p>
+ </div>
+</section>
+
+<!-- ============ PASSO 3 ============ -->
+<section id="p3">
+ <div data-l="it">
+  <p class="tag">Passo 3 di 5 · Direzione visiva e palette</p>
+  <h2>Stile grafico e colori</h2>
+  <h3>Stile grafico e tipografia</h3>
+  <p>Quattro stili: <b>Industriale Tecnico</b>, <b>Editoriale Svizzero</b>, <b>Minimalista Moderno</b> e <b>Architettonico Solido</b>. Ognuno ha i suoi caratteri e il suo <i>raggio</i> degli angoli.</p>
+  <h3>Palette</h3>
+  <p>Sei combinazioni, scure e chiare: Ossidiana e Giallo Industriale, Grafite e Ambra Rame, Ardesia Profonda e Blu Precisione, Carta Tecnica e Grafite, Avorio Editoriale e Borgogna, Bianco Puro e Blu Ingegneria. Con <span class="btn">Scuro / Chiaro</span> scegli la versione del sito.</p>
+  <p>Il <b>colore d'accento</b> si può regolare a mano; <span class="btn">Ripristina originale</span> torna a quello della palette.</p>
+  <div class="note"><b>Controlla</b> che i testi si leggano bene sul colore scelto, nell'anteprima, prima di andare avanti.</div>
+ </div>
+ <div data-l="es">
+  <p class="tag">Paso 3 de 5 · Dirección visual y paleta</p>
+  <h2>Estilo gráfico y colores</h2>
+  <h3>Estilo gráfico y tipografía</h3>
+  <p>Cuatro estilos: <b>Industrial Técnico</b>, <b>Editorial Suizo</b>, <b>Minimalista Moderno</b> y <b>Arquitectónico Sólido</b>. Cada uno trae sus tipografías y su <i>radio</i> de esquinas.</p>
+  <h3>Paleta</h3>
+  <p>Seis combinaciones, oscuras y claras: Obsidiana y Amarillo Industrial, Grafito y Ámbar Cobre, Pizarra Profunda y Azul Precisión, Papel Técnico y Grafito, Marfil Editorial y Borgoña, Blanco Puro y Azul Ingeniería. Con <span class="btn">Oscuro / Claro</span> eliges la versión de la web.</p>
+  <p>El <b>color de acento</b> se puede ajustar a mano; <span class="btn">Restaurar original</span> vuelve al de la paleta.</p>
+  <div class="note"><b>Comprueba</b> en la vista previa que los textos se leen bien sobre el color elegido antes de seguir.</div>
+ </div>
+</section>
+
+<!-- ============ PASSO 4 ============ -->
+<section id="p4">
+ <div data-l="it">
+  <p class="tag">Passo 4 di 5 · Gestione dei contenuti</p>
+  <h2>I tuoi testi e le tue immagini</h2>
+  <p>Ogni modifica compare subito nell'anteprima. Le quattro schede:</p>
+  <ul>
+   <li><b>Portada</b> · nome del progetto, slogan, titolo principale (H1), descrizione, pulsanti, e-mail e luogo di contatto.</li>
+   <li><b>Bloques</b> · pilastri/funzioni, catalogo o casi in evidenza, domande frequenti: <span class="btn">Aggiungi</span> e il cestino per togliere.</li>
+   <li><b>Imágenes</b> · logo (PNG, SVG o WebP) e immagine principale. Puoi caricare la tua foto: finisce in <code>public/assets/</code> del sito.</li>
+   <li><b>JSON / Presets</b> · scarica <code>siteContent.json</code>, modificalo o fallo rivedere, poi <span class="btn">Importa JSON</span>. Serve anche come copia di sicurezza della bozza.</li>
+  </ul>
+  <p>Per non partire da una pagina vuota, <b>Carica testi di esempio per settore</b> riempie testi e immagini di esempio (hardware, SaaS, catalogo, studio di architettura, industria B2B, editoriale tecnico). Poi sostituisci con i tuoi.</p>
+  <div class="note"><b>Immagini</b> · ogni immagine deve pesare <b>meno di 3 MB</b> se vuoi pubblicare con un clic su GitHub. Se è più grande, riducila o usa lo ZIP.</div>
+ </div>
+ <div data-l="es">
+  <p class="tag">Paso 4 de 5 · Gestor de contenidos</p>
+  <h2>Tus textos y tus imágenes</h2>
+  <p>Cada cambio aparece al instante en la vista previa. Las cuatro pestañas:</p>
+  <ul>
+   <li><b>Portada</b> · nombre del proyecto, lema, titular principal (H1), descripción, botones, correo y ubicación de contacto.</li>
+   <li><b>Bloques</b> · pilares/capacidades, catálogo o casos destacados, preguntas frecuentes: <span class="btn">Añadir</span> y la papelera para quitar.</li>
+   <li><b>Imágenes</b> · logotipo (PNG, SVG o WebP) e imagen principal. Puedes subir tu propia foto: acaba en <code>public/assets/</code> de la web.</li>
+   <li><b>JSON / Presets</b> · descarga <code>siteContent.json</code>, edítalo o haz que lo revisen, y luego <span class="btn">Importar JSON</span>. Sirve también como copia de seguridad del borrador.</li>
+  </ul>
+  <p>Para no partir de una página vacía, <b>Cargar textos de ejemplo por sector</b> rellena textos e imágenes de ejemplo (hardware, SaaS, catálogo, estudio de arquitectura, industria B2B, editorial técnico). Después los sustituyes por los tuyos.</p>
+  <div class="note"><b>Imágenes</b> · cada imagen debe pesar <b>menos de 3 MB</b> si quieres publicar con un clic en GitHub. Si es más grande, reduce su tamaño o usa el ZIP.</div>
+ </div>
+</section>
+
+<!-- ============ PASSO 5 ============ -->
+<section id="p5">
+ <div data-l="it">
+  <p class="tag">Passo 5 di 5 · Esportazione e deploy</p>
+  <h2>Due modi per portare il sito su GitHub</h2>
+  <h3>Dati del repository</h3>
+  <ul>
+   <li><b>Utente o organizzazione GitHub</b> e <b>nome del repository</b> (per esempio <code>il-mio-sito</code>).</li>
+   <li><b>Visibilità</b> pubblico o privato, e <b>ramo principale</b> (di solito <code>main</code>).</li>
+   <li><b>Piattaforma di deploy</b>: GitHub Pages, Vercel, Netlify, Cloudflare o Server Node (Render, Railway…). Alcune sono disponibili solo per certi stack: KADRE nasconde quelle non compatibili.</li>
+  </ul>
+  <h3>A · Un clic (con account GitHub)</h3>
+  <ol class="steps">
+   <li>Accedi con <span class="btn">Accedi con GitHub</span> dall'intestazione.</li>
+   <li>Controlla il riepilogo «Verrà creato github.com/<i>tuo-utente</i>/<i>repo</i>».</li>
+   <li>Premi <span class="btn">Crea il repository e pubblica</span>. KADRE crea il repository nel <i>tuo</i> account e ci carica i file in un unico commit.</li>
+   <li>Apri il repository con <span class="btn">Apri su GitHub</span> e prosegui con la piattaforma scelta (vedi «Mettere online»).</li>
+  </ol>
+  <p>KADRE <b>non sovrascrive mai</b> un repository esistente: se il nome c'è già, ti chiede di cambiarlo.</p>
+  <h3>B · Con lo ZIP (senza account)</h3>
+  <ol class="steps">
+   <li>Scarica lo ZIP e, se vuoi, lo script di esportazione.</li>
+   <li>Crea su GitHub un repository <b>vuoto</b>, <u>senza</u> README né .gitignore (sono già nel pacchetto).</li>
+   <li>Estrai lo ZIP, apri un terminale nella cartella e usa i comandi della guida «paso a paso»: <b>Git standard</b> oppure <b>GitHub CLI (gh)</b>. Contengono già i tuoi dati; ogni passo si può segnare come fatto, e ogni comando ha il pulsante <i>Copia</i>.</li>
+  </ol>
+  <p>L'<b>esploratore del codice generato</b> ti fa vedere ogni file prima di esportare.</p>
+ </div>
+ <div data-l="es">
+  <p class="tag">Paso 5 de 5 · Exportación y despliegue</p>
+  <h2>Dos maneras de llevar la web a GitHub</h2>
+  <h3>Datos del repositorio</h3>
+  <ul>
+   <li><b>Usuario u organización de GitHub</b> y <b>nombre del repositorio</b> (por ejemplo <code>mi-web</code>).</li>
+   <li><b>Visibilidad</b> público o privado, y <b>rama principal</b> (normalmente <code>main</code>).</li>
+   <li><b>Plataforma de despliegue</b>: GitHub Pages, Vercel, Netlify, Cloudflare o Servidor Node (Render, Railway…). Algunas solo están disponibles con ciertos stacks: KADRE oculta las no compatibles.</li>
+  </ul>
+  <h3>A · Un clic (con cuenta de GitHub)</h3>
+  <ol class="steps">
+   <li>Entra con <span class="btn">Entrar con GitHub</span> desde la cabecera.</li>
+   <li>Revisa el resumen «Se creará github.com/<i>tu-usuario</i>/<i>repo</i>».</li>
+   <li>Pulsa <span class="btn">Crear repositorio y publicar</span>. KADRE crea el repositorio en <i>tu</i> cuenta y sube los archivos en un único commit.</li>
+   <li>Abre el repositorio con <span class="btn">Abrir en GitHub</span> y sigue con la plataforma elegida (ver «Publicar en línea»).</li>
+  </ol>
+  <p>KADRE <b>nunca sobrescribe</b> un repositorio existente: si el nombre ya existe, te pide que lo cambies.</p>
+  <h3>B · Con el ZIP (sin cuenta)</h3>
+  <ol class="steps">
+   <li>Descarga el ZIP y, si quieres, el script de exportación.</li>
+   <li>Crea en GitHub un repositorio <b>vacío</b>, <u>sin</u> README ni .gitignore (ya vienen en el paquete).</li>
+   <li>Extrae el ZIP, abre una terminal en la carpeta y usa los comandos de la guía «paso a paso»: <b>Git estándar</b> o <b>GitHub CLI (gh)</b>. Ya incluyen tus datos; cada paso se puede marcar como hecho y cada comando tiene su botón <i>Copiar</i>.</li>
+  </ol>
+  <p>El <b>explorador de código generado</b> te deja ver cada archivo antes de exportar.</p>
+ </div>
+</section>
+
+<!-- ============ ACCOUNT ============ -->
+<section id="account">
+ <div data-l="it">
+  <p class="tag">Account GitHub</p>
+  <h2>Accesso, collegamenti e privacy</h2>
+  <p>Con <span class="btn">Accedi con GitHub</span> si apre la schermata di autorizzazione di GitHub: controlla l'account e conferma. KADRE chiede solo i permessi per creare il tuo repository.</p>
+  <h3>Installare l'app sul tuo account</h3>
+  <p>Dal menu del tuo account apri <b>Collegamenti</b>. Se compare <i>Installa l'app di KADRE su GitHub</i>, seguilo: senza l'app installata KADRE non può creare repository. Puoi dare accesso a tutti i repository o solo ad alcuni: quelli che crea KADRE si aggiungono da soli.</p>
+  <h3>Piattaforma preferita</h3>
+  <p>Sempre in Collegamenti scegli dove pubblichi di solito. KADRE la propone nel passo 5. <b>Non salva password né chiavi</b> di quelle piattaforme.</p>
+  <h3>Cosa salva KADRE di te</h3>
+  <ul>
+   <li>Il tuo nome utente GitHub, il nome pubblico e l'URL dell'avatar.</li>
+   <li>Un token di accesso, <b>cifrato</b>, per creare i repository.</li>
+   <li>Una sessione che scade dopo 30 giorni.</li>
+   <li>La piattaforma preferita e un registro dei repository creati (account, nome, data).</li>
+  </ul>
+  <p>Non salva la tua e-mail né le tue bozze.</p>
+  <h3>Uscire e scollegare</h3>
+  <p>Dal menu puoi uscire. <span class="btn">Scollega GitHub</span> revoca l'accesso di KADRE al tuo account e cancella token e sessioni; i tuoi repository non si toccano. Per cancellare anche gli altri dati, chiedilo a chi organizza il corso.</p>
+ </div>
+ <div data-l="es">
+  <p class="tag">Cuenta de GitHub</p>
+  <h2>Acceso, conexiones y privacidad</h2>
+  <p>Con <span class="btn">Entrar con GitHub</span> se abre la pantalla de autorización de GitHub: comprueba la cuenta y confirma. KADRE solo pide los permisos para crear tu repositorio.</p>
+  <h3>Instalar la app en tu cuenta</h3>
+  <p>Desde el menú de tu cuenta abre <b>Conexiones</b>. Si aparece <i>Instalar la app de KADRE en GitHub</i>, síguelo: sin la app instalada KADRE no puede crear repositorios. Puedes dar acceso a todos los repositorios o solo a algunos: los que crea KADRE se añaden solos.</p>
+  <h3>Plataforma preferida</h3>
+  <p>También en Conexiones eliges dónde sueles publicar. KADRE la propone en el paso 5. <b>No guarda contraseñas ni claves</b> de esas plataformas.</p>
+  <h3>Qué guarda KADRE de ti</h3>
+  <ul>
+   <li>Tu usuario de GitHub, tu nombre público y la URL de tu avatar.</li>
+   <li>Un token de acceso, <b>cifrado</b>, para crear los repositorios.</li>
+   <li>Una sesión que caduca a los 30 días.</li>
+   <li>La plataforma preferida y un registro de los repositorios creados (cuenta, nombre, fecha).</li>
+  </ul>
+  <p>No guarda tu correo ni tus borradores.</p>
+  <h3>Salir y desconectar</h3>
+  <p>Desde el menú puedes salir. <span class="btn">Desconectar GitHub</span> revoca el acceso de KADRE a tu cuenta y borra token y sesiones; tus repositorios no se tocan. Para que se borren también los demás datos, pídeselo a quien organiza el curso.</p>
+ </div>
+</section>
+
+<!-- ============ DEPLOY ============ -->
+<section id="deploy">
+ <div data-l="it">
+  <p class="tag">Dopo la pubblicazione</p>
+  <h2>Mettere il sito online</h2>
+  <p>Il repository è su GitHub. Ora lo colleghi alla piattaforma di tua scelta. KADRE non conosce le tue credenziali: accedi tu, sul sito della piattaforma, con un account gratuito.</p>
+  <div class="tablewrap"><table>
+   <tr><th>Piattaforma</th><th>Cosa fare</th></tr>
+   <tr><td>GitHub Pages</td><td>Nel repository: <i>Settings → Pages → Source: GitHub Actions</i>. Il primo deploy fallisce finché non lo attivi; poi rilancia il workflow dalla scheda <i>Actions</i>.</td></tr>
+   <tr><td>Vercel</td><td>Il pulsante <i>Importa su Vercel</i> apre il repository già selezionato: controlla e premi <i>Deploy</i>.</td></tr>
+   <tr><td>Netlify</td><td>Scegli GitHub e cerca il repository nell'elenco.</td></tr>
+   <tr><td>Cloudflare</td><td>Scegli <i>Continue with GitHub</i> e seleziona il repository.</td></tr>
+   <tr><td>Render (Server Node)</td><td>Crea un <i>Web Service</i> e scegli il repository. Le variabili d'ambiente sono nel README del progetto.</td></tr>
+  </table></div>
+  <div class="note"><b>Attenzione</b> · con un account GitHub gratuito, GitHub Pages funziona <u>solo con repository pubblici</u>. Scegli «Pubblico» oppure un'altra piattaforma.</div>
+  <p>Ogni sito esportato ha un file <b>README</b> con le istruzioni precise per il suo stack (variabili d'ambiente, comandi di build e di avvio).</p>
+ </div>
+ <div data-l="es">
+  <p class="tag">Después de publicar</p>
+  <h2>Poner la web en línea</h2>
+  <p>El repositorio ya está en GitHub. Ahora lo conectas a la plataforma que elijas. KADRE no conoce tus credenciales: entras tú, en la web de la plataforma, con una cuenta gratuita.</p>
+  <div class="tablewrap"><table>
+   <tr><th>Plataforma</th><th>Qué hacer</th></tr>
+   <tr><td>GitHub Pages</td><td>En el repositorio: <i>Settings → Pages → Source: GitHub Actions</i>. El primer despliegue falla hasta que lo actives; después vuelve a ejecutar el flujo desde la pestaña <i>Actions</i>.</td></tr>
+   <tr><td>Vercel</td><td>El botón <i>Importar en Vercel</i> abre el repositorio ya seleccionado: revisa y pulsa <i>Deploy</i>.</td></tr>
+   <tr><td>Netlify</td><td>Elige GitHub y busca el repositorio en la lista.</td></tr>
+   <tr><td>Cloudflare</td><td>Elige <i>Continue with GitHub</i> y selecciona el repositorio.</td></tr>
+   <tr><td>Render (Servidor Node)</td><td>Crea un <i>Web Service</i> y elige el repositorio. Las variables de entorno están en el README del proyecto.</td></tr>
+  </table></div>
+  <div class="note"><b>Atención</b> · con una cuenta gratuita de GitHub, GitHub Pages funciona <u>solo con repositorios públicos</u>. Elige «Público» u otra plataforma.</div>
+  <p>Cada web exportada incluye un archivo <b>README</b> con las instrucciones exactas para su stack (variables de entorno, comandos de compilación y arranque).</p>
+ </div>
+</section>
+
+<!-- ============ PROBLEMI ============ -->
+<section id="problemi">
+ <div data-l="it">
+  <p class="tag">Aiuto</p>
+  <h2>Problemi frequenti</h2>
+  <div class="tablewrap"><table>
+   <tr><th>Cosa vedi</th><th>Cosa fare</th></tr>
+   <tr><td>«Non sei invitato» dopo l'accesso</td><td>Il tuo nome utente non è nella lista. Comunicalo a chi organizza il corso, controllando che sia scritto giusto. Intanto puoi usare lo ZIP.</td></tr>
+   <tr><td>Il pulsante <i>Accedi con GitHub</i> non compare</td><td>L'accesso non è attivo in questa versione. Il configuratore e lo ZIP funzionano comunque.</td></tr>
+   <tr><td>«Hai già un repository con questo nome»</td><td>Cambia il nome del repository nel modulo. KADRE non sovrascrive mai.</td></tr>
+   <tr><td>«L'immagine … supera i 3 MB»</td><td>Riduci l'immagine (per esempio con un compressore online) o scarica lo ZIP.</td></tr>
+   <tr><td>«L'app di KADRE non è installata…»</td><td>Apri <b>Collegamenti</b> e installa l'app sul tuo account GitHub.</td></tr>
+   <tr><td>«Il collegamento con GitHub è scaduto»</td><td>Premi <i>Ricollega</i> in Collegamenti, poi ripeti la pubblicazione.</td></tr>
+   <tr><td>«La sessione è terminata»</td><td>Rientra con GitHub: la bozza è ancora nel browser.</td></tr>
+   <tr><td>Il repository nuovo non compare nella piattaforma</td><td>L'app di quella piattaforma ha accesso solo ad alcuni repository. Aggiungilo da <code>github.com/settings/installations</code>.</td></tr>
+   <tr><td>Mail «Run failed» da GitHub subito dopo la pubblicazione</td><td>Succede con GitHub Pages finché non lo attivi (vedi «Mettere online»). Non è un errore del sito.</td></tr>
+  </table></div>
+ </div>
+ <div data-l="es">
+  <p class="tag">Ayuda</p>
+  <h2>Problemas frecuentes</h2>
+  <div class="tablewrap"><table>
+   <tr><th>Qué ves</th><th>Qué hacer</th></tr>
+   <tr><td>«No estás invitado» tras entrar</td><td>Tu usuario no está en la lista. Díselo a quien organiza el curso, comprobando que esté bien escrito. Mientras tanto puedes usar el ZIP.</td></tr>
+   <tr><td>No aparece el botón <i>Entrar con GitHub</i></td><td>El acceso no está activo en esta versión. El configurador y el ZIP funcionan igualmente.</td></tr>
+   <tr><td>«Ya tienes un repositorio con ese nombre»</td><td>Cambia el nombre del repositorio en el formulario. KADRE nunca sobrescribe.</td></tr>
+   <tr><td>«La imagen … pesa más de 3 MB»</td><td>Reduce la imagen (por ejemplo con un compresor en línea) o descarga el ZIP.</td></tr>
+   <tr><td>«La app de KADRE no está instalada…»</td><td>Abre <b>Conexiones</b> e instala la app en tu cuenta de GitHub.</td></tr>
+   <tr><td>«La conexión con GitHub ha caducado»</td><td>Pulsa <i>Volver a conectar</i> en Conexiones y repite la publicación.</td></tr>
+   <tr><td>«Tu sesión ha terminado»</td><td>Vuelve a entrar con GitHub: el borrador sigue en el navegador.</td></tr>
+   <tr><td>El repositorio nuevo no aparece en la plataforma</td><td>La app de esa plataforma solo tiene acceso a algunos repositorios. Añádelo desde <code>github.com/settings/installations</code>.</td></tr>
+   <tr><td>Correo «Run failed» de GitHub justo después de publicar</td><td>Ocurre con GitHub Pages hasta que lo actives (ver «Publicar en línea»). No es un error de la web.</td></tr>
+  </table></div>
+ </div>
+</section>
+
+<footer>KADRE · <span data-l="it">Generatore guidato di architettura web e esportazione su GitHub</span><span data-l="es">Generador guiado de arquitectura web y exportación a GitHub</span> · © 2026 Raffaele Bini</footer>
+</main>
+</div>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement,KEY='kadre_manual_lang';
+  function set(l){
+    root.setAttribute('data-lang',l);root.lang=l;
+    document.title=l==='it'?'Manuale di KADRE':'Manual de KADRE';
+    ['it','es'].forEach(function(x){document.getElementById('b-'+x).setAttribute('aria-pressed',String(x===l));});
+    try{localStorage.setItem(KEY,l);}catch(e){}
+  }
+  var l=(location.hash||'').replace('#','');if(l!=='it'&&l!=='es'){l=null;try{l=localStorage.getItem(KEY);}catch(e){}}
+  if(l!=='it'&&l!=='es'){l=(navigator.language||'es').toLowerCase().indexOf('it')===0?'it':'es';}
+  set(l);
+  document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-set'));});});
+})();
+</script>
+
+</body>
+</html>

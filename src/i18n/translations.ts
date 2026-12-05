@@ -148,6 +148,7 @@ export interface AppTranslations {
     headline: string;
     subtitle: string;
     startCta: string;
+    manualCta: string;
     resumePrefix: string;
     previousDraft: string;
     metaSteps: string;
@@ -559,6 +560,7 @@ export const TRANSLATIONS: Record<Locale, AppTranslations> = {
       subtitle:
         'KADRE analiza tus requisitos técnicos para recomendar el stack adecuado, propone plantillas y estilos personalizables, simplifica la carga de contenidos y genera el repositorio completo con instrucciones exactas de despliegue.',
       startCta: 'Comenzar diseño guiado',
+      manualCta: 'Manual de uso',
       resumePrefix: 'Reanudar',
       previousDraft: 'Borrador anterior',
       metaSteps: '5 pasos guiados',
@@ -1029,6 +1031,7 @@ export const TRANSLATIONS: Record<Locale, AppTranslations> = {
       subtitle:
         'KADRE analizza i tuoi requisiti tecnici per consigliare lo stack ideale, propone modelli e stili personalizzabili, semplifica il caricamento dei contenuti e genera il repository completo con istruzioni precise di pubblicazione.',
       startCta: 'Inizia progettazione guidata',
+      manualCta: 'Manuale d’uso',
       resumePrefix: 'Riprendi',
       previousDraft: 'Bozza precedente',
       metaSteps: '5 passaggi guidati',
